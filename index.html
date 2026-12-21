@@ -29,6 +29,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
+    <script src="js/avatar.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/projects.js" defer></script>
   </head>
@@ -204,19 +205,18 @@
 
               <!-- RIGHT SIDE (DIAGONAL BLACK ZONE): Transparent Cutout Portrait -->
               <div class="hero-right">
-                <div class="portrait-frame">
-                  <img
-                    alt="Portrait of Moeez"
-                    src="assets/profile-hero-nobg.png"
-                    width="1175"
-                    height="1215"
-                    fetchpriority="high"
-                    decoding="async"
-                    onerror="
-                      this.onerror = null;
-                      this.src = 'assets/profile-hero-color.png';
-                    "
-                  />
+                <div class="portrait-frame" role="group" aria-label="Interactive 3D portrait">
+                  <div class="avatar-stage">
+                    <canvas class="moeez-model" tabindex="0" role="img" aria-label="Full-body 3D portrait of Moeez in glasses and a cream kurta. Drag or use left and right arrow keys to rotate. Home resets the view.">
+                      Moeez Nadeem in silver glasses and a cream waistcoat.
+                    </canvas>
+                  </div>
+                  <div class="avatar-controls">
+                    <button type="button" data-turn="-1" aria-label="Rotate left">←</button>
+                    <span>Drag to rotate</span>
+                    <button type="button" data-turn="1" aria-label="Rotate right">→</button>
+                    <button type="button" data-zoom>Close-up</button>
+                  </div>
                 </div>
               </div>
             </div>

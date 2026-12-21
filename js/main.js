@@ -506,7 +506,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
       const heroButtons = document.querySelectorAll(".hero-left a");
       const heroPortrait = document.querySelector(
-        ".hero-section .portrait-frame img",
+        ".hero-section .portrait-frame",
       );
 
       // Lock scroll briefly while preloader runs
