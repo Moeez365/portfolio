@@ -59,7 +59,7 @@
       card.dataset.appeared = 'yes';
       const image = card.querySelector('.mw-visual');
       const body = card.querySelector('.mw-body');
-      const dir = cards.indexOf(card) === 1 ? 1 : -1;
+      const dir = cards.indexOf(card) % 2 === 1 ? 1 : -1;
       if (window.gsap) {
         const tl = gsap.timeline({defaults:{ease:'power3.out'}});
         tl.fromTo(image, {clipPath:'inset(10% 3% 45% 3%)',scale:.92,rotation:dir*2.4},
@@ -86,19 +86,20 @@
       const depth=card.querySelector('.mw-depth');
       const layer=card.querySelector('.mw-layer');
       const image=card.querySelector('.mw-visual');
-      const strength=compact ? 12 : [34,58,40][i];
-      const inner=compact ? 3 : [4.6,7,5][i];
+      const right=i%2===1;
+      const strength=compact ? 12 : (right ? 58 : 36);
+      const inner=compact ? 3 : (right ? 7 : 4.6);
       if(hasGsap) {
         const tl=gsap.timeline({scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.72,invalidateOnRefresh:true}});
         tl.fromTo(plane,{y:Math.min(14,strength)},{y:-strength*.72,ease:'none',duration:1},0)
-          .fromTo(depth,{yPercent:inner,rotation:i===1?3.4:-2.6},{yPercent:-inner,rotation:i===1?-3.4:2.6,ease:'none',duration:1},0);
+          .fromTo(depth,{yPercent:inner,rotation:right?3.4:-2.6},{yPercent:-inner,rotation:right?-3.4:2.6,ease:'none',duration:1},0);
         clean.push(()=>{tl.scrollTrigger?.kill();tl.kill()});
       } else {
         fallbacks.push(()=>{
           const r=card.getBoundingClientRect();
           const t=Math.min(1,Math.max(-1,2*(r.top+r.height/2-innerHeight/2)/(r.height+innerHeight)));
           plane.style.transform='translate3d(0,'+(t>0?Math.min(strength,14)*t:strength*.72*t)+'px,0)';
-          depth.style.transform='translateY('+(inner*t)+'%) rotate('+(t*(i===1?3:-2))+'deg)';
+          depth.style.transform='translateY('+(inner*t)+'%) rotate('+(t*(right?3:-2))+'deg)';
         });
       }
       if (fine.matches && !compact && window.gsap) {
