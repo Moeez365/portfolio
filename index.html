@@ -25,27 +25,18 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tailwind.config.js"></script>
     <link rel="stylesheet" href="css/styles.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "gsap": "./node_modules/gsap/index.js",
-          "gsap/ScrollTrigger": "./node_modules/gsap/ScrollTrigger.js",
-          "gsap/ScrollSmoother": "./node_modules/gsap/ScrollSmoother.js",
-          "gsap/ScrollToPlugin": "./node_modules/gsap/ScrollToPlugin.js"
-        }
-      }
-    </script>
-    <script src="node_modules/gsap/dist/gsap.min.js" defer></script>
-    <script src="node_modules/gsap/dist/ScrollTrigger.min.js" defer></script>
-    <script src="node_modules/gsap/dist/ScrollSmoother.min.js" defer></script>
-    <script src="node_modules/gsap/dist/ScrollToPlugin.min.js" defer></script>
+    <link rel="stylesheet" href="css/projects.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/projects.js" defer></script>
   </head>
   <body
     class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary selection:text-on-primary"
   >
     <!-- GSAP PRELOADER OVERLAY -->
-    <div id="preloader" class="preloader" aria-hidden="true">
+    <div id="preloader" class="preloader is-done" aria-hidden="true">
       <div class="preloader-content">
         <div class="preloader-tag">// PORTFOLIO · SARGODHA, PK</div>
         <div class="preloader-title" aria-label="MOEEZ.">
@@ -116,7 +107,7 @@
             class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
             data-path="selected-work"
             href="#selected-work"
-            >Selected Work</a
+            >Projects</a
           ><a
             class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
             data-path="contact"
@@ -203,7 +194,7 @@
                     class="inline-flex items-center justify-center gap-space-xs px-space-lg py-3.5 bg-surface-container hover:bg-surface-container-high text-on-surface font-body-md text-body-md transition-colors rounded"
                     href="#selected-work"
                   >
-                    <span>Selected Work</span>
+                    <span>Projects</span>
                     <span class="material-symbols-outlined text-[18px]"
                       >south</span
                     >
@@ -1082,226 +1073,451 @@
           </div>
         </div>
 
-        <!-- SECTION 04: SELECTED WORK / DECAYING SCROLL TRANSITION -->
-        <section class="w-full relative overflow-hidden" id="selected-work">
-          <!-- Invisible SVG Distortion Filters (<feTurbulence> + <feDisplacementMap>) -->
-          <svg class="svg-decay-filter-defs" aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;">
-            <defs>
-              <filter id="decay-filter" x="-25%" y="-25%" width="150%" height="150%" filterUnits="userSpaceOnUse">
-                <feTurbulence
-                  id="decay-turbulence"
-                  type="fractalNoise"
-                  baseFrequency="0.001 0.001"
-                  numOctaves="4"
-                  result="rawNoise"
-                />
-                <feDisplacementMap
-                  id="decay-displacement"
-                  in="SourceGraphic"
-                  in2="rawNoise"
-                  scale="0"
-                  xChannelSelector="R"
-                  yChannelSelector="G"
-                  result="distortedText"
-                />
-                <feGaussianBlur
-                  id="decay-blur"
-                  in="distortedText"
-                  stdDeviation="0"
-                  result="blurredMelt"
-                />
-                <feMerge>
-                  <feMergeNode in="blurredMelt" />
-                </feMerge>
-              </filter>
-            </defs>
-          </svg>
-
-          <!-- Pinned Master Stage (Locked during scrub) -->
-          <div class="decay-pinned-stage" id="selected-work-stage">
-
-            <!-- Sticky Section Header Bar (Deep Purple Theme) -->
-            <div class="decay-sticky-header" id="decay-sticky-header">
-              <div class="flex items-center gap-space-sm">
-                <span class="font-code-sm text-code-sm text-paper bg-lime px-2.5 py-1 border border-paper font-bold tracking-wider uppercase">04 / WORK</span>
-                <span class="h-0.5 w-10 bg-white/40 hidden sm:inline-block"></span>
-                <h3 class="font-headline-md text-headline-md text-white tracking-tight font-bold hidden md:inline-block">Selected Projects.</h3>
-              </div>
-              <div class="flex items-center gap-3">
-                <div class="decay-progress-track">
-                  <div class="decay-progress-bar" id="decay-telemetry-bar"></div>
-                </div>
-                <div class="font-code-sm text-code-sm text-paper bg-white px-2.5 py-0.5 border border-paper font-bold">
-                  <span id="decay-counter-active">01</span> / 02
-                </div>
-              </div>
+        <!-- Personal projects -->
+        <section id="selected-work" class="mw" aria-labelledby="mw-title">
+          <div class="mw-wrap">
+            <div class="mw-head">
+              <h2 id="mw-title">Personal projects<span>.</span></h2>
+              <button type="button" class="mw-motion" aria-pressed="true" aria-label="Project motion" hidden><i aria-hidden="true"></i><span>Pause motion</span></button>
             </div>
-
-            <!-- ── PHASE 1 & 2: MASSIVE TEXT & ROTTEN DISTORTION LAYER ── -->
-            <div class="decay-title-layer" id="decay-title-layer">
-              <div class="flex items-center gap-space-sm mb-3">
-                <span class="font-code-sm text-code-sm text-paper bg-lime px-2.5 py-1 border border-paper font-bold tracking-wider uppercase">04 / WORK</span>
-                <span class="h-0.5 w-10 bg-white/40"></span>
-                <span class="font-code-sm text-code-sm text-white/75 tracking-widest uppercase font-semibold">SELECTED ARCHIVE</span>
-              </div>
-
-              <h2 class="massive-decay-title" id="projects-decay-title">
-                PROJECTS
-              </h2>
-
-              <div class="font-code-sm text-code-sm text-white/60 tracking-widest mt-4 uppercase flex items-center gap-3">
-                <span>02 FEATURED CASE STUDIES</span>
-                <span class="text-white/30">——</span>
-                <span>SCROLL TO EXPLORE</span>
-              </div>
-            </div>
-
-            <!-- ── PHASE 3: LANDING PAGE PROJECT CARDS ARENA ── -->
-            <div class="decay-projects-arena" id="decay-projects-arena">
-
-              <!-- CARD 01: Leads Forest (Slamming from Top-Left with Elastic Overshoot) -->
-              <article class="lp-project-card" id="decay-card-1">
-                <a
-                  class="lp-card-poster"
-                  href="https://leadsforest.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit the Leads Forest website (opens in a new tab)"
-                >
-                  <img
-                    alt="Leads Forest website launch featuring its lead-generation agency homepage"
-                    src="assets/image.png"
-                    width="604"
-                    height="804"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div class="lp-poster-badge">
-                    <span>CLIENT WEBSITE</span>
-                    <span class="material-symbols-outlined text-[15px]">arrow_outward</span>
-                  </div>
-                </a>
-                <div class="lp-card-content">
-                  <div class="space-y-space-xs">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label-caps text-label-caps text-outline uppercase tracking-wider font-bold">PROJECT 01</span>
-                      <span class="font-code-sm text-code-sm text-on-surface-variant font-medium">Agency Platform</span>
+            <div class="mw-list">
+              <article class="mw-card" data-kind="personal" aria-labelledby="mw-2">
+                <div class="mw-plane">
+                  <figure class="mw-visual v0">
+                    <div class="mw-art v0" aria-hidden="true">
+                      <div class="mw-depth">
+                <div class="mw-drift">
+                <div class="mw-layer">
+                <div class="dashboard" aria-hidden="true">
+                <div class="side">NexusOps<br>
+                <small>Overview<br>Orders<br>Products<br>Customers<br>Analytics</small>
+                </div>
+                <div class="chart">
+                <b>Sales overview · Demo</b>
+                <div class="summary">
+                <span>Revenue<br>
+                <strong>$24,810</strong>
+                </span>
+                <span>Orders<br>
+                <strong>418</strong>
+                </span>
+                </div>
+                <svg viewBox="0 0 300 94" width="100%" fill="none">
+                <defs>
+                <linearGradient id="graph" x2="0" y2="1">
+                <stop stop-color="#6486ff" stop-opacity=".6"/>
+                <stop offset="1" stop-color="#6486ff" stop-opacity=".02"/>
+                </linearGradient>
+                </defs>
+                <path d="M0 75 Q20 84 30 60 T65 54 T100 40 T140 47 T180 29 T220 34 T265 25 T300 4V94H0Z" fill="url(#graph)"/>
+                <path d="M0 75 Q20 84 30 60 T65 54 T100 40 T140 47 T180 29 T220 34 T265 25 T300 4" pathLength="1" stroke="#3151f5" stroke-width="3"/>
+                </svg>
+                <b>Recent orders</b>
+                <div class="table">
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
                     </div>
-                    <h3 class="font-headline-md text-headline-md text-primary font-bold">Leads Forest</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed line-clamp-2">
-                      A lead-generation agency website with a bold teal-and-lime identity, oversized headlines, and collaborative team imagery.
-                    </p>
+                    <button type="button" class="mw-hit" tabindex="-1" aria-label="Open NexusOps Admin case study" aria-haspopup="dialog" hidden>
+                </button>
+                  </figure>
+                </div>
+                <div class="mw-body">
+                  <div class="mw-type">E-commerce dashboard</div>
+                  <h3 id="mw-2">NexusOps Admin</h3>
+                  <p>A workspace for managing a store’s catalog, orders and sales data.</p>
+                  <div class="mw-cta">
+                    <button class="mw-open" type="button" aria-label="Case study for NexusOps Admin" aria-haspopup="dialog" hidden>Case study</button>
+                    <a class="mw-link" href="https://github.com/Moeez365/nexusops-admin" target="_blank" rel="noopener noreferrer" aria-label="NexusOps Admin GitHub (new tab)">GitHub</a>
                   </div>
-                  <div class="space-y-space-xs pt-1.5">
-                    <div class="flex flex-wrap gap-1.5">
-                      <span class="font-code-sm text-code-sm text-outline-variant bg-surface-container px-2 py-0.5 rounded border border-paper/10">Web Design</span>
-                      <span class="font-code-sm text-code-sm text-outline-variant bg-surface-container px-2 py-0.5 rounded border border-paper/10">Lead Gen</span>
-                      <span class="font-code-sm text-code-sm text-outline-variant bg-surface-container px-2 py-0.5 rounded border border-paper/10">Business</span>
+                  <dialog aria-labelledby="mw-study-2">
+                    <div class="mw-type">E-commerce dashboard</div>
+                    <h3 id="mw-study-2">NexusOps Admin</h3>
+                    <div class="mw-stack"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>BullMQ</span></div>
+                    <p><strong>What happens when a store manager marks an order as shipped and the server rejects the change?</strong></p>
+                    <p>I update the order in React as soon as the manager changes its status. If the API rejects the update, the interface restores the previous status. The orders endpoint also paginates results so each page only requests the rows it needs.</p>
+                    <p>On the catalog side, a BullMQ worker generates product embeddings in the background. That keeps the product form independent of the time it takes an AI service to respond.</p>
+                    <div class="mw-cta">
+                      <form method="dialog"><button class="mw-close" type="submit" autofocus>Close</button></form>
+                      <a class="mw-link" href="https://github.com/Moeez365/nexusops-admin" target="_blank" rel="noopener noreferrer" aria-label="NexusOps Admin GitHub (new tab)">GitHub</a>
                     </div>
-                    <div class="pt-1.5">
-                      <a
-                        class="lp-card-cta"
-                        href="https://leadsforest.com"
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      >
-                        <span>Live Preview</span>
-                        <span class="material-symbols-outlined text-[15px]">arrow_outward</span>
-                      </a>
-                    </div>
-                  </div>
+                  </dialog>
                 </div>
               </article>
-
-              <!-- CARD 02: Drimbble (Swinging in from Right at Skew Angle) -->
-              <article class="lp-project-card" id="decay-card-2">
-                <a
-                  class="lp-card-poster"
-                  href="https://drimbble.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit the Drimbble website (opens in a new tab)"
-                >
-                  <img
-                    alt="Drimbble luxury abaya online store launch"
-                    src="assets/image2.png"
-                    width="821"
-                    height="845"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div class="lp-poster-badge">
-                    <span>ONLINE STORE</span>
-                    <span class="material-symbols-outlined text-[15px]">arrow_outward</span>
-                  </div>
-                </a>
-                <div class="lp-card-content">
-                  <div class="space-y-space-xs">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label-caps text-label-caps text-outline uppercase tracking-wider font-bold">PROJECT 02</span>
-                      <span class="font-code-sm text-code-sm text-on-surface-variant font-medium">Luxury Store</span>
+              <article class="mw-card" data-kind="personal" aria-labelledby="mw-3">
+                <div class="mw-plane">
+                  <figure class="mw-visual v1">
+                    <div class="mw-art v1" aria-hidden="true">
+                      <div class="mw-depth">
+                <div class="mw-drift">
+                <div class="mw-layer">
+                <div class="photos" aria-hidden="true">
+                <svg viewBox="0 0 190 250">
+                <defs>
+                <linearGradient id="sun0" x2=".2" y2="1">
+                <stop stop-color="#536695"/>
+                <stop offset=".58" stop-color="#eac7fe"/>
+                <stop offset="1" stop-color="#fef2df"/>
+                </linearGradient>
+                </defs>
+                <path fill="url(#sun0)" d="M0 0H190V250H0Z"/>
+                <circle cx="58" cy="72" r="22" fill="#ffefd4"/>
+                <path d="M0 250V115 L0 124 L5 125 L10 127 L15 126 L20 129 L25 124 L30 128 L35 122 L40 128 L45 122 L50 128 L55 123 L60 131 L65 127 L70 133 L75 130 L80 134 L85 131 L90 133 L95 130 L100 127 L105 125 L110 119 L115 117 L120 109 L125 109 L130 100 L135 102 L140 95 L145 99 L150 93 L155 100 L160 96 L165 103 L170 101 L175 107 L180 106 L185 111 L190 111 L195 113 V250Z" fill="#392b50" opacity="0.2"/>
+                <path d="M0 250V139 L0 150 L5 147 L10 148 L15 148 L20 147 L25 149 L30 146 L35 150 L40 145 L45 148 L50 141 L55 144 L60 135 L65 137 L70 128 L75 130 L80 121 L85 123 L90 117 L95 120 L100 118 L105 121 L110 122 L115 126 L120 130 L125 132 L130 139 L135 139 L140 146 L145 144 L150 151 L155 146 L160 152 L165 146 L170 152 L175 146 L180 151 L185 146 L190 151 L195 149 V250Z" fill="#392b50" opacity="0.38"/>
+                <path d="M0 250V163 L0 159 L5 162 L10 157 L15 158 L20 154 L25 152 L30 150 L35 147 L40 148 L45 145 L50 149 L55 147 L60 155 L65 153 L70 163 L75 161 L80 172 L85 170 L90 180 L95 178 L100 184 L105 182 L110 185 L115 182 L120 183 L125 180 L130 178 L135 178 L140 174 L145 177 L150 172 L155 177 L160 172 L165 178 L170 173 L175 179 L180 173 L185 178 L190 171 L195 173 V250Z" fill="#392b50" opacity="0.56"/>
+                <path d="M0 250V187 L0 184 L5 180 L10 187 L15 186 L20 194 L25 195 L30 201 L35 204 L40 208 L45 211 L50 212 L55 215 L60 212 L65 215 L70 208 L75 210 L80 202 L85 204 L90 195 L95 198 L100 190 L105 194 L110 188 L115 192 L120 188 L125 191 L130 189 L135 190 L140 189 L145 187 L150 187 L155 183 L160 184 L165 177 L170 179 L175 171 L180 175 L185 168 L190 173 L195 168 V250Z" fill="#392b50" opacity="0.74"/>
+                <path d="M0 250V211 L0 235 L5 242 L10 235 L15 239 L20 231 L25 232 L30 224 L35 223 L40 216 L45 214 L50 210 L55 207 L60 206 L65 203 L70 205 L75 202 L80 207 L85 203 L90 209 L95 204 L100 211 L105 204 L110 210 L115 203 L120 207 L125 201 L130 205 L135 201 L140 203 L145 203 L150 205 L155 208 L160 210 L165 216 L170 218 L175 226 L180 226 L185 235 L190 232 L195 240 V250Z" fill="#392b50" opacity="0.9199"/>
+                </svg>
+                <svg viewBox="0 0 190 250">
+                <defs>
+                <linearGradient id="sun1" x2=".2" y2="1">
+                <stop stop-color="#5884b7"/>
+                <stop offset=".58" stop-color="#b6def9"/>
+                <stop offset="1" stop-color="#fef2df"/>
+                </linearGradient>
+                </defs>
+                <path fill="url(#sun1)" d="M0 0H190V250H0Z"/>
+                <circle cx="91" cy="83" r="27" fill="#ffefd4"/>
+                <path d="M0 250V115 L0 127 L5 122 L10 119 L15 112 L20 111 L25 104 L30 105 L35 98 L40 103 L45 97 L50 103 L55 99 L60 106 L65 102 L70 109 L75 105 L80 110 L85 107 L90 109 L95 108 L100 107 L105 108 L110 106 L115 108 L120 106 L125 112 L130 110 L135 118 L140 116 L145 126 L150 124 L155 134 L160 132 L165 140 L170 136 L175 141 L180 137 L185 139 L190 134 L195 132 V250Z" fill="#173858" opacity="0.2"/>
+                <path d="M0 250V139 L0 122 L5 122 L10 126 L15 129 L20 132 L25 136 L30 136 L35 142 L40 139 L45 145 L50 140 L55 146 L60 140 L65 146 L70 140 L75 147 L80 143 L85 149 L90 147 L95 153 L100 154 L105 158 L110 160 L115 161 L120 163 L125 162 L130 164 L135 158 L140 159 L145 151 L150 152 L155 142 L160 143 L165 133 L170 135 L175 127 L180 131 L185 125 L190 129 L195 126 V250Z" fill="#173858" opacity="0.38"/>
+                <path d="M0 250V163 L0 176 L5 181 L10 177 L15 179 L20 176 L25 176 L30 176 L35 175 L40 177 L45 175 L50 180 L55 176 L60 183 L65 178 L70 184 L75 178 L80 183 L85 175 L90 178 L95 169 L100 169 L105 161 L110 160 L115 153 L120 151 L125 148 L130 146 L135 146 L140 144 L145 148 L150 146 L155 153 L160 151 L165 159 L170 156 L175 164 L180 160 L185 167 L190 162 L195 167 V250Z" fill="#173858" opacity="0.56"/>
+                <path d="M0 250V187 L0 199 L5 193 L10 198 L15 194 L20 198 L25 194 L30 196 L35 193 L40 192 L45 190 L50 185 L55 184 L60 177 L65 178 L70 170 L75 173 L80 166 L85 172 L90 166 L95 174 L100 171 L105 180 L110 179 L115 188 L120 188 L125 194 L130 195 L135 199 L140 200 L145 200 L150 202 L155 199 L160 202 L165 198 L170 202 L175 197 L180 203 L185 198 L190 205 L195 201 V250Z" fill="#173858" opacity="0.74"/>
+                <path d="M0 250V211 L0 204 L5 209 L10 201 L15 204 L20 197 L25 201 L30 196 L35 200 L40 198 L45 202 L50 204 L55 208 L60 213 L65 216 L70 223 L75 224 L80 232 L85 230 L90 237 L95 232 L100 238 L105 231 L110 235 L115 228 L120 231 L125 225 L130 227 L135 222 L140 224 L145 222 L150 223 L155 224 L160 223 L165 225 L170 222 L175 225 L180 219 L185 221 L190 213 L195 215 V250Z" fill="#173858" opacity="0.9199"/>
+                </svg>
+                <svg viewBox="0 0 190 250">
+                <defs>
+                <linearGradient id="sun2" x2=".2" y2="1">
+                <stop stop-color="#cd6f61"/>
+                <stop offset=".58" stop-color="#ffc498"/>
+                <stop offset="1" stop-color="#fef2df"/>
+                </linearGradient>
+                </defs>
+                <path fill="url(#sun2)" d="M0 0H190V250H0Z"/>
+                <circle cx="124" cy="94" r="32" fill="#ffefd4"/>
+                <path d="M0 250V115 L0 102 L5 101 L10 103 L15 102 L20 107 L25 106 L30 114 L35 114 L40 124 L45 122 L50 132 L55 130 L60 138 L65 134 L70 140 L75 135 L80 138 L85 133 L90 132 L95 128 L100 126 L105 124 L110 120 L115 122 L120 117 L125 121 L130 116 L135 121 L140 116 L145 121 L150 115 L155 119 L160 112 L165 115 L170 107 L175 108 L180 101 L185 101 L190 96 L195 95 V250Z" fill="#813327" opacity="0.2"/>
+                <path d="M0 250V139 L0 159 L5 160 L10 163 L15 164 L20 164 L25 164 L30 160 L35 160 L40 153 L45 153 L50 144 L55 146 L60 137 L65 140 L70 132 L75 136 L80 130 L85 135 L90 131 L95 135 L100 133 L105 135 L110 134 L115 133 L120 133 L125 129 L130 130 L135 125 L140 128 L145 122 L150 127 L155 122 L160 129 L165 125 L170 134 L175 133 L180 142 L185 142 L190 151 L195 151 V250Z" fill="#813327" opacity="0.38"/>
+                <path d="M0 250V163 L0 163 L5 163 L10 155 L15 154 L20 150 L25 149 L30 149 L35 148 L40 151 L45 149 L50 155 L55 152 L60 159 L65 155 L70 162 L75 156 L80 163 L85 156 L90 162 L95 156 L100 161 L105 157 L110 162 L115 161 L120 165 L125 168 L130 171 L135 176 L140 178 L145 184 L150 184 L155 190 L160 187 L165 192 L170 186 L175 190 L180 181 L185 183 L190 174 L195 175 V250Z" fill="#813327" opacity="0.56"/>
+                <path d="M0 250V187 L0 180 L5 178 L10 186 L15 185 L20 192 L25 191 L30 194 L35 194 L40 195 L45 195 L50 194 L55 196 L60 193 L65 198 L70 194 L75 201 L80 198 L85 206 L90 202 L95 211 L100 207 L105 214 L110 210 L115 214 L120 209 L125 209 L130 204 L135 201 L140 197 L145 191 L150 189 L155 182 L160 182 L165 175 L170 179 L175 173 L180 178 L185 173 L190 181 L195 176 V250Z" fill="#813327" opacity="0.74"/>
+                <path d="M0 250V211 L0 227 L5 232 L10 225 L15 229 L20 223 L25 228 L30 224 L35 228 L40 226 L45 229 L50 229 L55 229 L60 230 L65 228 L70 229 L75 224 L80 225 L85 216 L90 217 L95 207 L100 209 L105 199 L110 202 L115 194 L120 197 L125 192 L130 197 L135 195 L140 200 L145 201 L150 205 L155 208 L160 210 L165 214 L170 213 L175 218 L180 214 L185 220 L190 214 L195 220 V250Z" fill="#813327" opacity="0.9199"/>
+                </svg>
+                </div>
+                </div>
+                </div>
+                </div>
                     </div>
-                    <h3 class="font-headline-md text-headline-md text-primary font-bold">Drimbble</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed line-clamp-2">
-                      A luxury abaya storefront that puts the collection first through editorial fashion photography, a neutral palette, and understated typography with friction-free cart controls.
-                    </p>
+                    <button type="button" class="mw-hit" tabindex="-1" aria-label="Open Personal Unsplash case study" aria-haspopup="dialog" hidden>
+                </button>
+                  </figure>
+                </div>
+                <div class="mw-body">
+                  <div class="mw-type">Photo library</div>
+                  <h3 id="mw-3">Personal Unsplash</h3>
+                  <p>A personal photo library for collecting images and organizing them into sets.</p>
+                  <div class="mw-cta">
+                    <button class="mw-open" type="button" aria-label="Case study for Personal Unsplash" aria-haspopup="dialog" hidden>Case study</button>
+                    <a class="mw-link" href="https://github.com/Moeez365/personal-unsplash" target="_blank" rel="noopener noreferrer" aria-label="Personal Unsplash GitHub (new tab)">GitHub</a>
                   </div>
-                  <div class="space-y-space-xs pt-1.5">
-                    <div class="flex flex-wrap gap-1.5">
-                      <span class="font-code-sm text-code-sm text-outline-variant bg-surface-container px-2 py-0.5 rounded border border-paper/10">E-commerce</span>
-                      <span class="font-code-sm text-code-sm text-outline-variant bg-surface-container px-2 py-0.5 rounded border border-paper/10">Fashion</span>
-                      <span class="font-code-sm text-code-sm text-outline-variant bg-surface-container px-2 py-0.5 rounded border border-paper/10">Web Design</span>
+                  <dialog aria-labelledby="mw-study-3">
+                    <div class="mw-type">Photo library</div>
+                    <h3 id="mw-study-3">Personal Unsplash</h3>
+                    <div class="mw-stack"><span>React</span><span>Redux Toolkit</span><span>Express</span><span>MongoDB</span></div>
+                    <p><strong>How can a photo belong to several collections without duplicating the image record?</strong></p>
+                    <p>I store each photo once and keep a list of image IDs in each collection. Removing a photo from a set only changes that list, so other collections keep the same image.</p>
+                    <p>The API resolves a page of references at a time with Mongoose. On the frontend, Redux Toolkit keeps the collection picker and gallery in sync.</p>
+                    <div class="mw-cta">
+                      <form method="dialog"><button class="mw-close" type="submit" autofocus>Close</button></form>
+                      <a class="mw-link" href="https://github.com/Moeez365/personal-unsplash" target="_blank" rel="noopener noreferrer" aria-label="Personal Unsplash GitHub (new tab)">GitHub</a>
                     </div>
-                    <div class="pt-1.5">
-                      <a
-                        class="lp-card-cta"
-                        href="https://drimbble.com"
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      >
-                        <span>Live Preview</span>
-                        <span class="material-symbols-outlined text-[15px]">arrow_outward</span>
-                      </a>
-                    </div>
-                  </div>
+                  </dialog>
                 </div>
               </article>
-
-              <!-- CARD 03: Personal Projects & Lab Note (Rising from Bottom) -->
-              <article class="lp-project-card lp-project-card--note" id="decay-card-3">
-                <div class="lp-card-content flex flex-col md:flex-row md:items-center justify-between gap-3 p-3.5 sm:px-5 sm:py-3">
-                  <div class="space-y-0.5">
-                    <div class="flex items-center gap-2">
-                      <span class="font-label-caps text-[0.7rem] text-white bg-paper px-2 py-0.5 font-bold uppercase tracking-wider">ARCHIVE // LAB</span>
-                      <span class="font-code-sm text-code-sm text-paper font-semibold">Personal Projects (In Progress)</span>
+              <article class="mw-card" data-kind="personal" aria-labelledby="mw-4">
+                <div class="mw-plane">
+                  <figure class="mw-visual v2">
+                    <div class="mw-art v2" aria-hidden="true">
+                      <div class="mw-depth">
+                <div class="mw-drift">
+                <div class="mw-layer">
+                <div class="qr" aria-hidden="true">
+                <svg viewBox="0 0 25 25" fill="#16161b">
+                <path d="M9 0h1v1h-1z"/>
+                <path d="M11 0h1v1h-1z"/>
+                <path d="M13 0h1v1h-1z"/>
+                <path d="M14 0h1v1h-1z"/>
+                <path d="M9 1h1v1h-1z"/>
+                <path d="M10 1h1v1h-1z"/>
+                <path d="M11 1h1v1h-1z"/>
+                <path d="M13 1h1v1h-1z"/>
+                <path d="M14 1h1v1h-1z"/>
+                <path d="M8 2h1v1h-1z"/>
+                <path d="M9 2h1v1h-1z"/>
+                <path d="M10 2h1v1h-1z"/>
+                <path d="M11 2h1v1h-1z"/>
+                <path d="M13 2h1v1h-1z"/>
+                <path d="M14 2h1v1h-1z"/>
+                <path d="M16 2h1v1h-1z"/>
+                <path d="M8 3h1v1h-1z"/>
+                <path d="M10 3h1v1h-1z"/>
+                <path d="M11 3h1v1h-1z"/>
+                <path d="M13 3h1v1h-1z"/>
+                <path d="M14 3h1v1h-1z"/>
+                <path d="M16 3h1v1h-1z"/>
+                <path d="M8 4h1v1h-1z"/>
+                <path d="M10 4h1v1h-1z"/>
+                <path d="M11 4h1v1h-1z"/>
+                <path d="M13 4h1v1h-1z"/>
+                <path d="M14 4h1v1h-1z"/>
+                <path d="M15 4h1v1h-1z"/>
+                <path d="M8 5h1v1h-1z"/>
+                <path d="M10 5h1v1h-1z"/>
+                <path d="M11 5h1v1h-1z"/>
+                <path d="M12 5h1v1h-1z"/>
+                <path d="M15 5h1v1h-1z"/>
+                <path d="M8 6h1v1h-1z"/>
+                <path d="M9 6h1v1h-1z"/>
+                <path d="M10 6h1v1h-1z"/>
+                <path d="M12 6h1v1h-1z"/>
+                <path d="M16 6h1v1h-1z"/>
+                <path d="M8 7h1v1h-1z"/>
+                <path d="M9 7h1v1h-1z"/>
+                <path d="M13 7h1v1h-1z"/>
+                <path d="M14 7h1v1h-1z"/>
+                <path d="M15 7h1v1h-1z"/>
+                <path d="M0 8h1v1h-1z"/>
+                <path d="M4 8h1v1h-1z"/>
+                <path d="M5 8h1v1h-1z"/>
+                <path d="M7 8h1v1h-1z"/>
+                <path d="M9 8h1v1h-1z"/>
+                <path d="M11 8h1v1h-1z"/>
+                <path d="M16 8h1v1h-1z"/>
+                <path d="M19 8h1v1h-1z"/>
+                <path d="M20 8h1v1h-1z"/>
+                <path d="M21 8h1v1h-1z"/>
+                <path d="M22 8h1v1h-1z"/>
+                <path d="M0 9h1v1h-1z"/>
+                <path d="M4 9h1v1h-1z"/>
+                <path d="M5 9h1v1h-1z"/>
+                <path d="M6 9h1v1h-1z"/>
+                <path d="M10 9h1v1h-1z"/>
+                <path d="M11 9h1v1h-1z"/>
+                <path d="M12 9h1v1h-1z"/>
+                <path d="M14 9h1v1h-1z"/>
+                <path d="M15 9h1v1h-1z"/>
+                <path d="M17 9h1v1h-1z"/>
+                <path d="M18 9h1v1h-1z"/>
+                <path d="M20 9h1v1h-1z"/>
+                <path d="M21 9h1v1h-1z"/>
+                <path d="M23 9h1v1h-1z"/>
+                <path d="M24 9h1v1h-1z"/>
+                <path d="M0 10h1v1h-1z"/>
+                <path d="M4 10h1v1h-1z"/>
+                <path d="M5 10h1v1h-1z"/>
+                <path d="M6 10h1v1h-1z"/>
+                <path d="M8 10h1v1h-1z"/>
+                <path d="M13 10h1v1h-1z"/>
+                <path d="M16 10h1v1h-1z"/>
+                <path d="M21 10h1v1h-1z"/>
+                <path d="M23 10h1v1h-1z"/>
+                <path d="M24 10h1v1h-1z"/>
+                <path d="M0 11h1v1h-1z"/>
+                <path d="M4 11h1v1h-1z"/>
+                <path d="M6 11h1v1h-1z"/>
+                <path d="M7 11h1v1h-1z"/>
+                <path d="M8 11h1v1h-1z"/>
+                <path d="M9 11h1v1h-1z"/>
+                <path d="M11 11h1v1h-1z"/>
+                <path d="M12 11h1v1h-1z"/>
+                <path d="M14 11h1v1h-1z"/>
+                <path d="M15 11h1v1h-1z"/>
+                <path d="M16 11h1v1h-1z"/>
+                <path d="M17 11h1v1h-1z"/>
+                <path d="M19 11h1v1h-1z"/>
+                <path d="M23 11h1v1h-1z"/>
+                <path d="M24 11h1v1h-1z"/>
+                <path d="M0 12h1v1h-1z"/>
+                <path d="M2 12h1v1h-1z"/>
+                <path d="M7 12h1v1h-1z"/>
+                <path d="M10 12h1v1h-1z"/>
+                <path d="M15 12h1v1h-1z"/>
+                <path d="M17 12h1v1h-1z"/>
+                <path d="M18 12h1v1h-1z"/>
+                <path d="M19 12h1v1h-1z"/>
+                <path d="M23 12h1v1h-1z"/>
+                <path d="M24 12h1v1h-1z"/>
+                <path d="M0 13h1v1h-1z"/>
+                <path d="M2 13h1v1h-1z"/>
+                <path d="M3 13h1v1h-1z"/>
+                <path d="M5 13h1v1h-1z"/>
+                <path d="M6 13h1v1h-1z"/>
+                <path d="M8 13h1v1h-1z"/>
+                <path d="M9 13h1v1h-1z"/>
+                <path d="M11 13h1v1h-1z"/>
+                <path d="M12 13h1v1h-1z"/>
+                <path d="M13 13h1v1h-1z"/>
+                <path d="M17 13h1v1h-1z"/>
+                <path d="M18 13h1v1h-1z"/>
+                <path d="M19 13h1v1h-1z"/>
+                <path d="M23 13h1v1h-1z"/>
+                <path d="M1 14h1v1h-1z"/>
+                <path d="M2 14h1v1h-1z"/>
+                <path d="M3 14h1v1h-1z"/>
+                <path d="M4 14h1v1h-1z"/>
+                <path d="M7 14h1v1h-1z"/>
+                <path d="M12 14h1v1h-1z"/>
+                <path d="M14 14h1v1h-1z"/>
+                <path d="M16 14h1v1h-1z"/>
+                <path d="M18 14h1v1h-1z"/>
+                <path d="M19 14h1v1h-1z"/>
+                <path d="M23 14h1v1h-1z"/>
+                <path d="M1 15h1v1h-1z"/>
+                <path d="M8 15h1v1h-1z"/>
+                <path d="M9 15h1v1h-1z"/>
+                <path d="M10 15h1v1h-1z"/>
+                <path d="M14 15h1v1h-1z"/>
+                <path d="M15 15h1v1h-1z"/>
+                <path d="M16 15h1v1h-1z"/>
+                <path d="M18 15h1v1h-1z"/>
+                <path d="M19 15h1v1h-1z"/>
+                <path d="M0 16h1v1h-1z"/>
+                <path d="M2 16h1v1h-1z"/>
+                <path d="M3 16h1v1h-1z"/>
+                <path d="M5 16h1v1h-1z"/>
+                <path d="M7 16h1v1h-1z"/>
+                <path d="M11 16h1v1h-1z"/>
+                <path d="M13 16h1v1h-1z"/>
+                <path d="M14 16h1v1h-1z"/>
+                <path d="M15 16h1v1h-1z"/>
+                <path d="M16 16h1v1h-1z"/>
+                <path d="M18 16h1v1h-1z"/>
+                <path d="M19 16h1v1h-1z"/>
+                <path d="M21 16h1v1h-1z"/>
+                <path d="M22 16h1v1h-1z"/>
+                <path d="M24 16h1v1h-1z"/>
+                <path d="M8 17h1v1h-1z"/>
+                <path d="M11 17h1v1h-1z"/>
+                <path d="M12 17h1v1h-1z"/>
+                <path d="M13 17h1v1h-1z"/>
+                <path d="M15 17h1v1h-1z"/>
+                <path d="M16 17h1v1h-1z"/>
+                <path d="M18 17h1v1h-1z"/>
+                <path d="M19 17h1v1h-1z"/>
+                <path d="M21 17h1v1h-1z"/>
+                <path d="M22 17h1v1h-1z"/>
+                <path d="M23 17h1v1h-1z"/>
+                <path d="M8 18h1v1h-1z"/>
+                <path d="M9 18h1v1h-1z"/>
+                <path d="M10 18h1v1h-1z"/>
+                <path d="M12 18h1v1h-1z"/>
+                <path d="M13 18h1v1h-1z"/>
+                <path d="M15 18h1v1h-1z"/>
+                <path d="M16 18h1v1h-1z"/>
+                <path d="M18 18h1v1h-1z"/>
+                <path d="M19 18h1v1h-1z"/>
+                <path d="M20 18h1v1h-1z"/>
+                <path d="M9 19h1v1h-1z"/>
+                <path d="M10 19h1v1h-1z"/>
+                <path d="M12 19h1v1h-1z"/>
+                <path d="M13 19h1v1h-1z"/>
+                <path d="M15 19h1v1h-1z"/>
+                <path d="M16 19h1v1h-1z"/>
+                <path d="M17 19h1v1h-1z"/>
+                <path d="M20 19h1v1h-1z"/>
+                <path d="M22 19h1v1h-1z"/>
+                <path d="M24 19h1v1h-1z"/>
+                <path d="M9 20h1v1h-1z"/>
+                <path d="M10 20h1v1h-1z"/>
+                <path d="M12 20h1v1h-1z"/>
+                <path d="M13 20h1v1h-1z"/>
+                <path d="M14 20h1v1h-1z"/>
+                <path d="M15 20h1v1h-1z"/>
+                <path d="M17 20h1v1h-1z"/>
+                <path d="M21 20h1v1h-1z"/>
+                <path d="M23 20h1v1h-1z"/>
+                <path d="M9 21h1v1h-1z"/>
+                <path d="M10 21h1v1h-1z"/>
+                <path d="M12 21h1v1h-1z"/>
+                <path d="M13 21h1v1h-1z"/>
+                <path d="M14 21h1v1h-1z"/>
+                <path d="M18 21h1v1h-1z"/>
+                <path d="M19 21h1v1h-1z"/>
+                <path d="M20 21h1v1h-1z"/>
+                <path d="M9 22h1v1h-1z"/>
+                <path d="M10 22h1v1h-1z"/>
+                <path d="M12 22h1v1h-1z"/>
+                <path d="M14 22h1v1h-1z"/>
+                <path d="M16 22h1v1h-1z"/>
+                <path d="M21 22h1v1h-1z"/>
+                <path d="M24 22h1v1h-1z"/>
+                <path d="M9 23h1v1h-1z"/>
+                <path d="M10 23h1v1h-1z"/>
+                <path d="M11 23h1v1h-1z"/>
+                <path d="M15 23h1v1h-1z"/>
+                <path d="M16 23h1v1h-1z"/>
+                <path d="M17 23h1v1h-1z"/>
+                <path d="M19 23h1v1h-1z"/>
+                <path d="M20 23h1v1h-1z"/>
+                <path d="M22 23h1v1h-1z"/>
+                <path d="M23 23h1v1h-1z"/>
+                <path d="M9 24h1v1h-1z"/>
+                <path d="M10 24h1v1h-1z"/>
+                <path d="M11 24h1v1h-1z"/>
+                <path d="M13 24h1v1h-1z"/>
+                <path d="M18 24h1v1h-1z"/>
+                <path d="M21 24h1v1h-1z"/>
+                <g transform="translate(0 0)">
+                <path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1z"/>
+                <rect x="2" y="2" width="3" height="3"/>
+                </g>
+                <g transform="translate(18 0)">
+                <path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1z"/>
+                <rect x="2" y="2" width="3" height="3"/>
+                </g>
+                <g transform="translate(0 18)">
+                <path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1z"/>
+                <rect x="2" y="2" width="3" height="3"/>
+                </g>
+                </svg>
+                </div>
+                </div>
+                </div>
+                </div>
                     </div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant leading-snug line-clamp-1 md:line-clamp-none max-w-xl">
-                      I'm resolving a few issues and optimizing experimental full-stack builds, so they aren't available to showcase quite yet.
-                    </p>
+                    <button type="button" class="mw-hit" tabindex="-1" aria-label="Open QR Code Generator case study" aria-haspopup="dialog" hidden>
+                </button>
+                  </figure>
+                </div>
+                <div class="mw-body">
+                  <div class="mw-type">Browser utility</div>
+                  <h3 id="mw-4">QR Code Generator</h3>
+                  <p>A small browser tool that turns a link or a line of text into a shareable QR code.</p>
+                  <div class="mw-cta">
+                    <button class="mw-open" type="button" aria-label="Case study for QR Code Generator" aria-haspopup="dialog" hidden>Case study</button>
+                    <a class="mw-link" href="https://github.com/Moeez365/qr-code-generator" target="_blank" rel="noopener noreferrer" aria-label="QR Code Generator GitHub (new tab)">GitHub</a>
                   </div>
-                  <div class="flex items-center gap-3 shrink-0 pt-1 md:pt-0">
-                    <span class="font-code-sm text-code-sm text-outline hidden lg:inline">Updates:</span>
-                    <a
-                      class="font-code-sm text-code-sm text-paper bg-lime hover:bg-white px-3 py-1 border border-paper transition-colors inline-flex items-center gap-1 font-bold"
-                      href="https://www.instagram.com/moeez.codes/"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      <span>@moeez.codes</span>
-                      <span class="material-symbols-outlined text-[15px]">arrow_outward</span>
-                    </a>
-                  </div>
+                  <dialog aria-labelledby="mw-study-4">
+                    <div class="mw-type">Browser utility</div>
+                    <h3 id="mw-study-4">QR Code Generator</h3>
+                    <div class="mw-stack"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>QRCode.js</span></div>
+                    <p><strong>How many steps should it take to get a link from a laptop onto a phone?</strong></p>
+                    <p>I kept the workflow on one screen. Enter text or a URL, generate the code and scan it from a phone. The browser creates the graphic locally using QRCode.js.</p>
+                    <p>Download and share actions let people reuse the result outside the page. This project gave me a reason to work directly with browser APIs before reaching for a framework.</p>
+                    <div class="mw-cta">
+                      <form method="dialog"><button class="mw-close" type="submit" autofocus>Close</button></form>
+                      <a class="mw-link" href="https://github.com/Moeez365/qr-code-generator" target="_blank" rel="noopener noreferrer" aria-label="QR Code Generator GitHub (new tab)">GitHub</a>
+                    </div>
+                  </dialog>
                 </div>
               </article>
-
             </div>
-
           </div>
         </section>
 
         <!-- SECTION 05: CONTACT / CTA TERMINAL -->
         <section
-          class="w-full bg-surface-container-lowest py-space-3xl"
+          class="w-full bg-surface-container-lowest"
           id="contact"
         >
           <div
@@ -1479,7 +1695,7 @@
                 <a
                   class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
                   href="#selected-work"
-                  >Selected Artifacts</a
+                  >Personal projects</a
                 >
               </li>
             </ul>
