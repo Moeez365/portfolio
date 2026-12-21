@@ -30,36 +30,10 @@ document.addEventListener("DOMContentLoaded", () => {
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
-  // 0. Initialize GSAP, ScrollTrigger, ScrollSmoother & ScrollToPlugin (Buttery Smooth Scroll)
-  let smoother = null;
-  if (typeof gsap !== "undefined") {
-    const pluginsToRegister = [];
-    if (typeof ScrollTrigger !== "undefined")
-      pluginsToRegister.push(ScrollTrigger);
-    if (typeof ScrollSmoother !== "undefined")
-      pluginsToRegister.push(ScrollSmoother);
-    if (typeof ScrollToPlugin !== "undefined")
-      pluginsToRegister.push(ScrollToPlugin);
-
-    if (pluginsToRegister.length) {
-      gsap.registerPlugin(...pluginsToRegister);
-    }
-
-    if (
-      !prefersReducedMotion &&
-      typeof ScrollSmoother !== "undefined" &&
-      document.getElementById("smooth-wrapper") &&
-      document.getElementById("smooth-content")
-    ) {
-      smoother = ScrollSmoother.create({
-        wrapper: "#smooth-wrapper",
-        content: "#smooth-content",
-        smooth: 1.35, // Buttery 1.35s inertia lag on desktop wheel/trackpad
-        effects: true,
-        smoothTouch: 0.1, // Subtle touch smoothing on mobile
-        normalizeScroll: true,
-      });
-    }
+  // Use native document scrolling so sections keep their normal layout in embeds.
+  if (window.gsap) {
+    const plugins = [window.ScrollTrigger, window.ScrollToPlugin].filter(Boolean);
+    if (plugins.length) gsap.registerPlugin(...plugins);
   }
 
   const header = document.querySelector("header");
@@ -71,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["About", "#about"],
     ["Services", "#services"],
     ["Stack", "#stack"],
-    ["Selected Work", "#selected-work"],
+    ["Projects", "#selected-work"],
     ["Contact", "#contact"],
   ];
 
@@ -90,12 +64,14 @@ document.addEventListener("DOMContentLoaded", () => {
         )
         .join("") +
       `<a class="mobile-menu-cta" href="https://wa.me/923083811132?text=Hi%20Moeez,%20I'd%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener noreferrer">Hire Me</a>`;
+    mobileMenu.inert = true;
     header.appendChild(mobileMenu);
     menuButton.setAttribute("aria-controls", "mobile-menu");
     menuButton.setAttribute("aria-expanded", "false");
 
     const setMenuOpen = (open) => {
       mobileMenu.classList.toggle("is-open", open);
+      mobileMenu.inert = !open;
       mobileMenu.setAttribute("aria-hidden", String(!open));
       menuButton.setAttribute("aria-expanded", String(open));
       if (menuIcon) menuIcon.textContent = open ? "close" : "menu";
@@ -114,47 +90,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 1b. Buttery Smooth Anchor Link Scrolling via GSAP ScrollSmoother / ScrollToPlugin
+  // Account for the fixed navigation without pinning any page sections.
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (event) => {
-      const href = anchor.getAttribute("href");
-      if (!href) return;
-
-      if (href === "#") {
-        event.preventDefault();
-        if (smoother) {
-          smoother.scrollTo(0, true);
-        } else if (
-          typeof gsap !== "undefined" &&
-          typeof ScrollToPlugin !== "undefined"
-        ) {
-          gsap.to(window, { duration: 1, scrollTo: 0, ease: "power3.inOut" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-        return;
-      }
-
-      const targetEl = document.querySelector(href);
-      if (!targetEl) return;
-
+      const id = anchor.hash.slice(1);
+      const target = id ? document.getElementById(id) : document.documentElement;
+      if (!target || event.defaultPrevented) return;
       event.preventDefault();
-      if (typeof ScrollTrigger !== "undefined") {
-        ScrollTrigger.refresh();
-      }
-      if (smoother) {
-        smoother.scrollTo(targetEl, true, "top 64px");
-      } else if (
-        typeof gsap !== "undefined" &&
-        typeof ScrollToPlugin !== "undefined"
-      ) {
+      const offset = id ? header?.offsetHeight || 0 : 0;
+      const top = id ? Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset) : 0;
+      if (window.gsap && window.ScrollToPlugin && !prefersReducedMotion) {
         gsap.to(window, {
-          duration: 1.05,
-          scrollTo: { y: targetEl, offsetY: 64 },
+          duration: 0.95,
+          scrollTo: { y: top, autoKill: true },
+          overwrite: "auto",
           ease: "power3.inOut",
         });
       } else {
-        targetEl.scrollIntoView({ behavior: "smooth" });
+        window.scrollTo({ top, behavior: prefersReducedMotion ? "auto" : "smooth" });
       }
     });
   });
@@ -163,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.querySelectorAll('header a[href^="#"]');
   const sections = [...document.querySelectorAll("section[id]")];
   const updateHeader = () => {
-    const scrollTop = smoother ? smoother.scrollTop() : window.scrollY;
+    const scrollTop = window.scrollY;
     header?.classList.toggle("is-scrolled", scrollTop > 8);
     const current =
       sections.findLast(
@@ -258,9 +211,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 1. Universal Section Headers & Accent Lines (Sections 01 to 05)
-    document.querySelectorAll("main section[id]").forEach((section) => {
-      if (section.id === "selected-work") return; // Handled by dedicated pinned interactive timeline
+    // Only animate these sections. Contact and the footer must stay readable
+    // even when the embedded preview does not send scroll events.
+    document.querySelectorAll("#about, #services, #stack").forEach((section) => {
       const marker = section.querySelector(
         ".font-code-sm.uppercase, .font-label-caps.uppercase",
       );
@@ -270,6 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (markerLine) {
         gsap.from(markerLine, {
+          immediateRender: false,
           scrollTrigger: {
             trigger: section,
             start: "top 85%",
@@ -286,6 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const textHeaders = [marker, heading, subtitle].filter(Boolean);
       if (textHeaders.length) {
         gsap.from(textHeaders, {
+          immediateRender: false,
           scrollTrigger: {
             trigger: section,
             start: "top 85%",
@@ -313,6 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (paragraphs.length) {
           gsap.from(paragraphs, {
+            immediateRender: false,
             scrollTrigger: {
               trigger: narrativeCol,
               start: "top 82%",
@@ -320,7 +276,6 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             y: 30,
             opacity: 0,
-            delay:2,
             duration: 0.8,
             stagger: 0.12,
             ease: "power3.out",
@@ -330,6 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (badges.length) {
           gsap.from(badges, {
+            immediateRender: false,
             scrollTrigger: {
               trigger: narrativeCol,
               start: "top 78%",
@@ -347,6 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (specSheet) {
         gsap.from(specSheet, {
+          immediateRender: false,
           scrollTrigger: {
             trigger: specSheet,
             start: "top 82%",
@@ -365,6 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
         if (specRows.length) {
           gsap.from(specRows, {
+            immediateRender: false,
             scrollTrigger: {
               trigger: specSheet,
               start: "top 80%",
@@ -387,6 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (serviceCards.length) {
       serviceCards.forEach((card, index) => {
         gsap.from(card, {
+          immediateRender: false,
           scrollTrigger: {
             trigger: card,
             start: "top 88%",
@@ -406,6 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const stackCards = document.querySelectorAll("#stack .grid > div");
     if (stackCards.length) {
       gsap.from(stackCards, {
+        immediateRender: false,
         scrollTrigger: {
           trigger: "#stack .grid",
           start: "top 82%",
@@ -424,6 +384,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const tickerWrap = document.querySelector(".diagonal-ticker-wrap");
     if (tickerWrap) {
       gsap.from(tickerWrap, {
+        immediateRender: false,
         scrollTrigger: {
           trigger: tickerWrap,
           start: "top 85%",
@@ -435,307 +396,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
-    }
-
-    // 6. Section 04: Pinned Decaying Transition Project Showcase (Landing Page Native)
-    const projectsSection = document.getElementById("selected-work");
-    const decayStage = document.getElementById("selected-work-stage");
-    const decayTitle = document.getElementById("projects-decay-title");
-    const decayTitleLayer = document.getElementById("decay-title-layer");
-    const decayStickyHeader = document.getElementById("decay-sticky-header");
-    const dispNode = document.getElementById("decay-displacement");
-    const turbNode = document.getElementById("decay-turbulence");
-    const blurNode = document.getElementById("decay-blur");
-    const telemetryBar = document.getElementById("decay-telemetry-bar");
-    const counterActive = document.getElementById("decay-counter-active");
-
-    const card1 = document.getElementById("decay-card-1");
-    const card2 = document.getElementById("decay-card-2");
-    const card3 = document.getElementById("decay-card-3");
-
-    if (
-      projectsSection &&
-      decayStage &&
-      decayTitle &&
-      card1 &&
-      card2 &&
-      !prefersReducedMotion
-    ) {
-      const mm = gsap.matchMedia();
-
-      // DESKTOP BREAKPOINT (>= 1024px)
-      mm.add("(min-width: 1024px)", () => {
-        gsap.set(card1, {
-          x: -420,
-          y: -160,
-          rotation: -12,
-          scale: 0.9,
-          opacity: 0,
-        });
-
-        gsap.set(card2, {
-          x: 420,
-          y: -90,
-          rotation: 14,
-          scale: 0.9,
-          opacity: 0,
-        });
-
-        if (card3) {
-          gsap.set(card3, {
-            y: 160,
-            opacity: 0,
-          });
-        }
-
-        const decayTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: projectsSection,
-            start: "top top",
-            end: "+=1600px", // Crisp, compact tactile scrub control
-            pin: true,
-            pinSpacing: true, // Explicit block pin spacing
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const p = self.progress;
-              if (telemetryBar) telemetryBar.style.width = `${Math.round(p * 100)}%`;
-              if (counterActive) {
-                counterActive.textContent = p > 0.55 ? "02" : "01";
-              }
-            },
-          },
-        });
-
-        // ── PHASE 1 → PHASE 2: ROTTEN SVG DISTORTION & THEME BLEND ──
-        decayTl
-          .to(dispNode, {
-            attr: { scale: 65 },
-            duration: 0.8,
-            ease: "power2.inOut",
-          }, 0.1)
-          .to(turbNode, {
-            attr: { baseFrequency: "0.038 0.028" },
-            duration: 0.8,
-            ease: "power1.inOut",
-          }, 0.1)
-          .to(blurNode, {
-            attr: { stdDeviation: 2.2 },
-            duration: 0.6,
-            ease: "power2.in",
-          }, 0.2)
-          .to(decayTitle, {
-            scale: 1.12,
-            letterSpacing: "0.08em",
-            opacity: 0.2,
-            duration: 0.8,
-            ease: "power2.inOut",
-          }, 0.1)
-          .to(decayTitleLayer, {
-            autoAlpha: 0,
-            scale: 1.25,
-            duration: 0.4,
-            ease: "power2.in",
-          }, 0.7)
-          .to(decayStickyHeader, {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.35,
-            ease: "power3.out",
-          }, 0.65)
-
-        // ── PHASE 3: COMPACT DUAL PROJECT CARDS ENTRANCE ──
-          .to(card1, {
-            x: 0,
-            y: 0,
-            rotation: -2.5,
-            scale: 1,
-            opacity: 1,
-            duration: 0.75,
-            ease: "back.out(1.5)",
-          }, 0.7)
-          .to(card2, {
-            x: 0,
-            y: 0,
-            rotation: 2.5,
-            skewX: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: "power3.out",
-          }, 0.9);
-
-        if (card3) {
-          decayTl.to(card3, {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            ease: "back.out(1.3)",
-          }, 1.1);
-        }
-
-        decayTl.to({}, { duration: 0.5 });
-      });
-
-      // MOBILE & TABLET BREAKPOINT (< 1024px)
-      mm.add("(max-width: 1023px)", () => {
-        gsap.set(card1, {
-          y: 350,
-          rotation: -6,
-          scale: 0.9,
-          opacity: 0,
-        });
-
-        gsap.set(card2, {
-          x: 350,
-          rotation: 10,
-          opacity: 0,
-        });
-
-        if (card3) {
-          gsap.set(card3, {
-            y: 120,
-            opacity: 0,
-          });
-        }
-
-        const decayTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: projectsSection,
-            start: "top top",
-            end: "+=1100px", // Snappy compact scroll for mobile
-            pin: true,
-            pinSpacing: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const p = self.progress;
-              if (telemetryBar) telemetryBar.style.width = `${Math.round(p * 100)}%`;
-              if (counterActive) {
-                counterActive.textContent = p > 0.55 ? "02" : "01";
-              }
-            },
-          },
-        });
-
-        decayTl
-          .to(dispNode, {
-            attr: { scale: 50 },
-            duration: 0.7,
-            ease: "power2.inOut",
-          }, 0.1)
-          .to(turbNode, {
-            attr: { baseFrequency: "0.035 0.025" },
-            duration: 0.7,
-            ease: "power1.inOut",
-          }, 0.1)
-          .to(decayTitle, {
-            scale: 1.1,
-            opacity: 0.2,
-            duration: 0.7,
-            ease: "power2.inOut",
-          }, 0.1)
-          .to(decayTitleLayer, {
-            autoAlpha: 0,
-            scale: 1.2,
-            duration: 0.4,
-            ease: "power2.in",
-          }, 0.6)
-          .to(decayStickyHeader, {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.35,
-            ease: "power3.out",
-          }, 0.6)
-          .to(card1, {
-            y: 0,
-            rotation: -2,
-            scale: 1,
-            opacity: 1,
-            duration: 0.7,
-            ease: "back.out(1.4)",
-          }, 0.65)
-          .to(card2, {
-            x: 0,
-            rotation: 2.5,
-            opacity: 1,
-            duration: 0.75,
-            ease: "power3.out",
-          }, 0.95);
-
-        if (card3) {
-          decayTl.to(card3, {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            ease: "power2.out",
-          }, 1.15);
-        }
-
-        decayTl.to({}, { duration: 0.45 });
-      });
-    }
-
-    // 7. Section 05: Contact / CTA Terminal Card
-    const contactCard = document.querySelector(
-      "#contact .bg-surface-container-low",
-    );
-    if (contactCard) {
-      gsap.from(contactCard, {
-        scrollTrigger: {
-          trigger: contactCard,
-          start: "top 82%",
-          once: true,
-        },
-        y: 48,
-        scale: 0.98,
-        opacity: 0,
-        duration: 0.85,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-
-      const contactContent = contactCard.querySelectorAll(
-        "h2, p, .pt-space-sm, .pt-space-lg > div",
-      );
-      if (contactContent.length) {
-        gsap.from(contactContent, {
-          scrollTrigger: {
-            trigger: contactCard,
-            start: "top 80%",
-            once: true,
-          },
-          y: 25,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
-          delay: 0.15,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-        });
-      }
-    }
-
-    // 8. Footer (Brand Narrative, Navigation, Contact & Rights)
-    const footer = document.querySelector("footer");
-    if (footer) {
-      const footerElements = footer.querySelectorAll(".grid > div, .pt-space-lg");
-      if (footerElements.length) {
-        gsap.from(footerElements, {
-          scrollTrigger: {
-            trigger: footer,
-            start: "top 88%",
-            once: true,
-          },
-          y: 35,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-        });
-      }
     }
   };
 
@@ -803,7 +463,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const interactiveTargets = "a, button, [role='button']";
     const coloredTargets =
-      ".hero-right, #selected-work, .hero-kicker, .bg-primary, #services .group, #projects-container article, [data-location]";
+      ".hero-right, #selected-work, .hero-kicker, .bg-primary, #services .group, [data-location]";
 
     document.addEventListener("mouseover", (event) => {
       if (event.target.closest(interactiveTargets)) {
@@ -830,6 +490,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof gsap === "undefined" || prefersReducedMotion) {
       preloader.classList.add("is-done");
     } else {
+      preloader.classList.remove("is-done");
       const preloaderContent = preloader.querySelector(".preloader-content");
       const chars = preloader.querySelectorAll(".preloader-char");
       const tag = preloader.querySelector(".preloader-tag");
@@ -850,13 +511,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Lock scroll briefly while preloader runs
       document.body.style.overflow = "hidden";
-      if (smoother) smoother.paused(true);
 
       // Fail-safe unlock in case of unexpected interruption
       const failSafeTimer = setTimeout(() => {
         preloader.classList.add("is-done");
         document.body.style.overflow = "";
-        if (smoother) smoother.paused(false);
       }, 4500);
 
       // Set initial states for Preloader & Hero elements
@@ -876,7 +535,6 @@ document.addEventListener("DOMContentLoaded", () => {
           clearTimeout(failSafeTimer);
           preloader.classList.add("is-done");
           document.body.style.overflow = "";
-          if (smoother) smoother.paused(false);
           if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
         },
       });
@@ -1038,4 +696,3 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
-

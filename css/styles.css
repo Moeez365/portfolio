@@ -71,9 +71,7 @@ main section .h-px.w-12 {
 }
 
 #services .group,
-#stack .grid > div,
-#projects-container article,
-#contact .bg-surface-container-low {
+#stack .grid > div {
   will-change: transform, opacity;
 }
 
@@ -522,7 +520,7 @@ section[id] .flex.items-center.gap-space-sm > span.h-px {
    7. STEEP DIAGONAL SPLIT HERO SECTION (WHITE LEFT / DEEP PURPLE RIGHT)
    ========================================================================== */
 .hero-section {
-  min-height: calc(100vh - 4rem);
+  min-height: min(940px, calc(100vh - 4rem));
   display: flex;
   align-items: stretch;
   border-bottom: 2px solid var(--paper);
@@ -979,7 +977,7 @@ section[id] .flex.items-center.gap-space-sm > span.h-px {
     padding: 0 4rem;
   }
   .hero-split {
-    grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
     gap: 2rem;
     align-items: stretch;
   }
@@ -1038,308 +1036,7 @@ section[id] .flex.items-center.gap-space-sm > span.h-px {
 }
 
 /* ==========================================================================
-   9. PINNED DECAYING TRANSITION PROJECT SECTION
-      (Integrated Landing Page Theme: Deep Purple -> Electric Orange)
-   ========================================================================== */
-
-#selected-work {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  height: 100vh;
-  min-height: 600px;
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(
-      ellipse at 85% 15%,
-      rgba(200, 255, 0, 0.08) 0%,
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse at 15% 85%,
-      rgba(255, 77, 0, 0.09) 0%,
-      transparent 55%
-    ),
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
-  border-bottom: 2px solid var(--paper);
-  overflow: hidden;
-  transition: none !important;
-}
-
-.decay-pinned-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ── Sticky Header (Theme Consistent) ── */
-.decay-sticky-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 40;
-  padding: clamp(0.75rem, 1.8vh, 1.15rem) clamp(1.2rem, 4vw, 3.5rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-20px);
-  will-change: transform, opacity;
-  pointer-events: auto;
-}
-
-.decay-progress-track {
-  width: 75px;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  position: relative;
-  overflow: hidden;
-}
-
-.decay-progress-bar {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 0%;
-  background: var(--orange);
-}
-
-/* ── Proportional Title & Rotten SVG Distortion Layer ── */
-.decay-title-layer {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
-  pointer-events: none;
-  padding: 1.5rem;
-  will-change: opacity, transform;
-}
-
-.massive-decay-title {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(3.75rem, 11vw, 9.5rem);
-  font-weight: 700;
-  line-height: 0.86;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  text-align: center;
-  user-select: none;
-  filter: url(#decay-filter);
-  will-change: transform, filter, opacity, color;
-  transform-origin: center center;
-}
-
-/* ── Projects Arena & Landing Page Native Cards ── */
-.decay-projects-arena {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 25;
-  pointer-events: none;
-}
-
-.lp-project-card {
-  position: absolute;
-  pointer-events: auto;
-  background-color: var(--white);
-  border-top: 1.5px solid var(--paper);
-  border-left: 1.5px solid var(--paper);
-  border-right: 5px solid var(--paper);
-  border-bottom: 5px solid var(--paper);
-  box-shadow: 10px 12px 0px rgba(0, 0, 0, 0.55);
-  border-radius: 2px !important;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  will-change: transform, opacity;
-  transform-origin: center center;
-  transition: box-shadow 0.25s ease;
-}
-
-.lp-project-card:hover {
-  z-index: 50 !important;
-  box-shadow: 14px 16px 0px var(--orange);
-}
-
-/* Desktop layout (>= 1024px) */
-@media (min-width: 1024px) {
-  #decay-card-1 {
-    top: clamp(4.2rem, 10vh, 5.5rem);
-    left: clamp(2rem, 6vw, 5.5rem);
-    width: clamp(300px, 34vw, 440px);
-    max-height: calc(100vh - 190px);
-  }
-
-  #decay-card-2 {
-    top: clamp(4.2rem, 10vh, 5.5rem);
-    right: clamp(2rem, 6vw, 5.5rem);
-    width: clamp(300px, 34vw, 440px);
-    max-height: calc(100vh - 190px);
-  }
-
-  #decay-card-3 {
-    bottom: clamp(1rem, 2.5vh, 2rem);
-    left: 50%;
-    transform: translateX(-50%);
-    width: clamp(320px, 58vw, 780px);
-    min-height: auto;
-    box-shadow: 8px 10px 0px rgba(0, 0, 0, 0.55);
-  }
-}
-
-/* Mobile & Tablet layout (< 1024px) */
-@media (max-width: 1023px) {
-  #decay-card-1,
-  #decay-card-2 {
-    width: min(88vw, 390px);
-    max-height: calc(100vh - 200px);
-    left: 50%;
-    top: 46%;
-    transform: translate(-50%, -50%);
-  }
-
-  #decay-card-1 {
-    z-index: 26;
-  }
-
-  #decay-card-2 {
-    z-index: 28;
-  }
-
-  #decay-card-3 {
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(88vw, 390px);
-    min-height: auto;
-    box-shadow: 6px 8px 0px rgba(0, 0, 0, 0.55);
-    z-index: 30;
-  }
-}
-
-.lp-card-poster {
-  position: relative;
-  width: 100%;
-  height: clamp(130px, 16vh, 175px);
-  background: var(--surface-container-lowest, #ffffff);
-  overflow: hidden;
-  border-bottom: 1.5px solid var(--paper);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.lp-card-poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1);
-  transition: filter 0.35s ease, transform 0.5s ease;
-  display: block;
-}
-
-.lp-project-card:hover .lp-card-poster img {
-  filter: none;
-  transform: scale(1.04);
-}
-
-.lp-poster-badge {
-  position: absolute;
-  top: 0.6rem;
-  left: 0.6rem;
-  background-color: var(--paper);
-  color: var(--white);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  padding: 0.2rem 0.55rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border: 1px solid var(--paper);
-  box-shadow: 2px 2px 0px rgba(27, 11, 46, 0.4);
-}
-
-.lp-card-content {
-  padding: clamp(0.85rem, 1.4vw, 1.2rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
-  background-color: var(--white);
-}
-
-.lp-card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.35rem 0.8rem;
-  background-color: var(--orange);
-  color: var(--white);
-  border: 1px solid var(--paper);
-  border-right: 3px solid var(--paper);
-  border-bottom: 3px solid var(--paper);
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-  text-decoration: none;
-  border-radius: 2px !important;
-}
-
-.lp-card-cta:hover {
-  background-color: var(--lime);
-  color: var(--paper);
-  transform: translate(1px, 1px);
-}
-
-.lp-project-card--note {
-  border-top: 1.5px solid var(--paper);
-  border-left: 1.5px solid var(--paper);
-  border-right: 4px solid var(--paper);
-  border-bottom: 4px solid var(--paper);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .massive-decay-title {
-    filter: none !important;
-  }
-  .lp-project-card {
-    transform: none !important;
-    position: relative !important;
-    margin: 1.5rem auto !important;
-  }
-  .decay-pinned-stage {
-    height: auto !important;
-  }
-  .decay-projects-arena {
-    position: relative !important;
-    flex-direction: column !important;
-  }
-}
-
-/* ==========================================================================
-   10. SECTION 05 (CONTACT) & FOOTER RIGID STACKING & OPAQUE BASE
+   9. SECTION 05 (CONTACT) & FOOTER RIGID STACKING & OPAQUE BASE
    ========================================================================== */
 #contact {
   position: relative;
@@ -1356,3 +1053,35 @@ footer {
   width: 100%;
 }
 
+/* Contact flows directly after the project grid, without a pinned viewport. */
+#contact {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  scroll-margin-top: 4rem;
+}
+
+#contact .bg-surface-container-low {
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+#contact a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  #contact .pt-space-sm > a {
+    padding-inline: 1rem;
+  }
+}
+
+.mobile-menu:not(.is-open) { visibility: hidden; }
+
+@media (max-width: 970px) {
+  header a[data-path="home"] > .hidden { display: none; }
+  header nav[data-active-classes] { gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .hero-left { min-width: 0; }
+  .diagonal-ticker-wrap { max-width: 100vw; }
+}
