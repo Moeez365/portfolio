@@ -190,10 +190,10 @@ h2 em {color:#e94604}
 .avatar-controls button:focus-visible {outline-color:var(--lime)}
 .avatar-controls span {padding-inline:5px}
 .avatar-controls [data-zoom] {min-width:100px}
-.about {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(24px,4vw,70px);padding-block:clamp(48px,6vw,90px)}
+.about {background:var(--white);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(24px,4vw,70px);padding-block:clamp(48px,6vw,90px)}
 .about img {display:block;width:clamp(88px,9.5vw,136px);height:auto;aspect-ratio:1;object-fit:cover;border:2px solid var(--paper);box-shadow:5px 5px var(--lime),7px 7px var(--paper);transform:rotate(-4deg)}
 .about p {font-size:clamp(18px,1.55vw,23px);line-height:1.48;letter-spacing:-.025em;max-width:64ch;margin-top:13px}
-.about .text-link {justify-self:start;white-space:nowrap}
+.about .text-link {justify-self:end;white-space:nowrap}
 
 /* The service grid uses a continuous hairline and a single target per cell. */
 :is(#services,#selected-work) {background-color:#fefefe;background-image:var(--grid);background-size:48px 48px;border-block:1px solid #ddd9e2}
@@ -342,7 +342,7 @@ footer .container {display:flex;justify-content:space-between;align-items:center
   .about {display:block;padding-block:42px}
   .about img {width:66px;float:left;margin:4px 22px 10px 0}
   .about p {font-size:17px}
-  .about .text-link {display:inline-block;margin-top:6px}
+  .about .text-link {display:block;width:fit-content;margin:6px 0 0 auto}
   .stack .filters {width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
   .channels {gap:4px 20px}
   #contact .actions {margin-top:25px}
