@@ -1,142 +1,108 @@
 (() => {
+  'use strict';
   const work = document.getElementById('selected-work');
-  if (!work) return;
   const toggle = work.querySelector('.mw-motion');
-  const cards = Array.from(work.querySelectorAll('.mw-card'));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const fine = matchMedia('(hover:hover) and (pointer:fine)');
-  const small = matchMedia('(max-width:800px)');
-  let wanted = true;
-  let stop = () => {};
+  const cards = [...work.querySelectorAll('.mw-open')];
+  const art = document.querySelector('.contact-art');
+  const floats = [];
+  let requested = true;
+  let visible = false;
+  let enabled = false;
 
-  cards.forEach(card => {
-    const modal = card.querySelector('dialog');
-    const open = card.querySelector('.mw-open');
-    const hit = card.querySelector('.mw-hit');
-    if (typeof modal.showModal !== 'function') return;
-    const show = () => {
-      if (modal.open) return;
-      modal.showModal();
-      modal.scrollTop = 0;
-      modal.querySelector('.mw-dismiss').focus({ preventScroll: true });
-      if (work.dataset.motion === 'on' && modal.animate) {
-        modal.animate([{opacity:.3, transform:'translateY(16px) scale(.98)'},{opacity:1,transform:'none'}],
-          {duration:330,easing:'cubic-bezier(.2,.85,.3,1)'});
-      }
-    };
-    open.hidden = hit.hidden = false;
-    open.addEventListener('click', show);
-    hit.addEventListener('click', show);
-    modal.addEventListener('click', e => {
-      if (e.target !== modal) return;
-      const r = modal.getBoundingClientRect();
-      if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) modal.close();
-    });
-    modal.addEventListener('close', () => open.focus({preventScroll:true}));
-  });
-
-  function start() {
-    stop();
-    const enabled = wanted && !reduced.matches;
+  // Random high and low points create an independent, seamless loop for each sticker.
+  const between = (min,max) => min + Math.random() * (max - min);
+  function startDrift() {
+    if (!art || !art.animate || floats.length) return;
+    for (const icon of art.children) {
+      if (icon.hidden) continue;
+      const points = Array.from({length:6}, (_,i) => ({
+        transform: 'translate3d(' + between(-5,5) + 'px,' +
+          (i % 2 ? -1 : 1) * between(6,14) + 'px,0) rotate(' + between(-7,7) + 'deg)',
+        easing:'cubic-bezier(.42,0,.58,1)'
+      }));
+      const duration = between(12500,19000);
+      const drift = icon.animate([...points,points[0]], {duration,iterations:Infinity});
+      drift.currentTime = Math.random() * duration;
+      floats.push(drift);
+    }
+  }
+  function syncDrift() {
+    if (!enabled) {
+      floats.splice(0).forEach(animation => animation.cancel());
+      return;
+    }
+    if (visible) startDrift();
+    floats.forEach(animation => visible ? animation.play() : animation.pause());
+  }
+  function setMotion() {
+    enabled = requested && !reduced.matches;
     work.dataset.motion = enabled ? 'on' : 'off';
     toggle.hidden = reduced.matches;
     toggle.setAttribute('aria-pressed',String(enabled));
     toggle.querySelector('span').textContent = enabled ? 'Pause motion' : 'Play motion';
-    if (!enabled) return;
-
-    const clean = [], compact = small.matches;
-    const hasGsap = !!(window.gsap && window.ScrollTrigger);
-    if (hasGsap) gsap.registerPlugin(ScrollTrigger);
-    const teardown = new AbortController();
-    const options = {signal:teardown.signal, passive:true};
-    const visible = new Set();
-    const animations = new Set();
-    const enter = card => {
-      if (visible.has(card)) return;
-      visible.add(card);
-      card.classList.add('mw-in');
-      if (card.dataset.appeared) return;
-      card.dataset.appeared = 'yes';
-      const image = card.querySelector('.mw-visual');
-      const body = card.querySelector('.mw-body');
-      const dir = cards.indexOf(card) % 2 === 1 ? 1 : -1;
-      if (window.gsap) {
-        const tl = gsap.timeline({defaults:{ease:'power3.out'}});
-        tl.fromTo(image, {clipPath:'inset(10% 3% 45% 3%)',scale:.92,rotation:dir*2.4},
-          {clipPath:'inset(0% 0% 0% 0%)',scale:1,rotation:0,duration:1.15,clearProps:'transform,clipPath'})
-          .fromTo(body.querySelectorAll(":scope > :not(dialog)"), {y:18,opacity:.28}, {y:0,opacity:1,stagger:.045,duration:.62,clearProps:'transform,opacity'},.16);
-        clean.push(()=>{tl.kill();image.style.removeProperty('clip-path');image.style.removeProperty('transform');
-          body.querySelectorAll(":scope > :not(dialog)").forEach(el=>{el.style.removeProperty('transform');el.style.removeProperty('opacity')})});
-      } else if (image.animate) {
-        const anim=image.animate([{transform:'translateY(30px) scale(.94)',opacity:.4},{transform:'none',opacity:1}],
-          {duration:780,easing:'cubic-bezier(.16,.9,.23,1)'});
-        animations.add(anim);
-      }
-    };
-    let io=null;
-    if ('IntersectionObserver' in window) {
-      io=new IntersectionObserver(entries => entries.forEach(e=>{
-        if(e.isIntersecting) enter(e.target);
-        else {visible.delete(e.target);e.target.classList.remove('mw-in')}
-      }),{threshold:0});
-    }
-    const fallbacks=[];
-    cards.forEach((card,i)=>{
-      const depth=card.querySelector('.mw-depth');
-      const layer=card.querySelector('.mw-layer');
-      const image=card.querySelector('.mw-visual');
-      const right=i%2===1;
-      const inner=compact ? 1.5 : 2.5;
-      if(hasGsap) {
-        const tl=gsap.timeline({scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.72,invalidateOnRefresh:true}});
-        tl.fromTo(depth,{yPercent:inner,rotation:right?1.5:-1.5},{yPercent:-inner,rotation:right?-1.5:1.5,ease:'none',duration:1},0);
-        clean.push(()=>{tl.scrollTrigger?.kill();tl.kill()});
-      } else {
-        fallbacks.push(()=>{
-          const r=card.getBoundingClientRect();
-          const t=Math.min(1,Math.max(-1,2*(r.top+r.height/2-innerHeight/2)/(r.height+innerHeight)));
-          depth.style.transform='translateY('+(inner*t)+'%) rotate('+(t*(right?1.5:-1.5))+'deg)';
-        });
-      }
-      if (fine.matches && !compact && window.gsap) {
-        const setters=['rotationX','rotationY','xPercent','yPercent','scale'].map(prop=>
-          gsap.quickTo(layer,prop,{duration:.65,ease:'power3.out'}));
-        function tilt(x,y,zoom) {
-          setters[0](-y*9);setters[1](x*12);setters[2](x*3);setters[3](y*2);setters[4](zoom);
-        }
-        image.addEventListener('pointermove',e=>{
-          if(e.pointerType==='touch') return;
-          const r=image.getBoundingClientRect();
-          tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5,1.02);
-        },options);
-        ['pointerleave','pointercancel','click'].forEach(name=>image.addEventListener(name,()=>tilt(0,0,1),options));
-        clean.push(()=>setters.forEach(set=>set.tween.kill()));
-      }
-      if(io) io.observe(card);else enter(card);
-      clean.push(()=>{
-        card.classList.remove('mw-in');
-        [depth,layer].forEach(el=>el.style.removeProperty('transform'));
-      });
-    });
-    if(fallbacks.length) {
-      let frame=0;
-      const draw=()=>{frame=0;fallbacks.forEach(fn=>fn())};
-      const queue=()=>{if(!frame)frame=requestAnimationFrame(draw)};
-      draw();
-      window.addEventListener('scroll',queue,options);
-      window.addEventListener('resize',queue,options);
-      clean.push(()=>cancelAnimationFrame(frame));
-    }
-    stop=()=>{
-      io?.disconnect();
-      teardown.abort();
-      animations.forEach(anim=>anim.cancel());
-      clean.forEach(fn=>fn());
-      stop=()=>{};
-    };
+    if (!enabled) work.querySelectorAll('dialog').forEach(d => d.getAnimations().forEach(a => a.cancel()));
+    syncDrift();
   }
-  toggle.addEventListener('click',()=>{wanted=!wanted;start()});
-  [reduced,fine,small].forEach(m=>m.addEventListener('change',start));
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
-  else start();
+  toggle.addEventListener('click', () => { requested = !requested; setMotion(); });
+  reduced.addEventListener('change',setMotion);
+  setMotion();
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const el = entry.target;
+        if (el === art) {
+          visible = entry.isIntersecting;
+          syncDrift();
+        } else if (entry.isIntersecting) {
+          observer.unobserve(el);
+          if (!enabled) continue;
+          const delay = cards.indexOf(el) % 2 * 105;
+          setTimeout(() => {
+            if (!enabled) return;
+            el.classList.add('arriving');
+            setTimeout(() => el.classList.remove('arriving'),1450);
+          }, delay);
+        }
+      }
+    },{threshold:.12});
+    cards.forEach(card => observer.observe(card));
+    if (art) observer.observe(art);
+  } else {
+    visible = true;
+    syncDrift();
+  }
+
+  cards.forEach(card => {
+    const modal = document.getElementById(card.getAttribute('aria-controls'));
+    card.addEventListener('pointermove', e => {
+      if (!enabled || e.pointerType === 'touch') return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--x', x * 100 + '%');
+      card.style.setProperty('--y', y * 100 + '%');
+      card.style.setProperty('--dx', (x - .5) * 18 + 'px');
+      card.style.setProperty('--dy', (y - .5) * 12 - 5 + 'px');
+    });
+    card.addEventListener('click', () => {
+      const origin = card.querySelector('.mw-icon').getBoundingClientRect();
+      modal.showModal();
+      modal.scrollTop = 0;
+      if (!enabled || !modal.animate) return;
+      const x = (origin.left + origin.width/2 - innerWidth/2) * .32;
+      const y = (origin.top + origin.height/2 - innerHeight/2) * .32;
+      modal.animate([
+        {opacity:0,transform:'translate(' + x + 'px,' + y + 'px) scale(.65)'},
+        {opacity:1,transform:'translate(0,0) scale(1)'}
+      ],{duration:440,easing:'cubic-bezier(.17,.9,.24,1.08)'});
+    });
+    modal.addEventListener('click', e => {
+      if (e.target !== modal) return;
+      const r = modal.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
+    });
+    modal.addEventListener('close', () => card.focus({preventScroll:true}));
+  });
 })();
