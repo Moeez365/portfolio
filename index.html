@@ -85,14 +85,50 @@
         </div>
       </section>
 
-      <section id="about" class="container about" aria-labelledby="about-title" data-reveal>
-        <img src="assets/profile.jpeg" width="112" height="112" alt="Moeez Nadeem" loading="lazy" />
-        <div>
-          <h2 id="about-title" class="label">01 / About me</h2>
-          <p>I’m Moeez Nadeem, a self-taught developer from Sargodha, Pakistan.
-            I started coding in ninth grade. Now I build everything from storefronts to real-time chat apps.</p>
+      <section id="about" aria-labelledby="about-title">
+        <svg class="about-wave" viewBox="0 0 1100 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ember" x1=".46" y1=".46" x2=".62" y2="1">
+              <stop stop-color="#fff1cc"/><stop offset=".26" stop-color="#ff9b46"/>
+              <stop offset=".49" stop-color="#ff530c"/><stop offset=".72" stop-color="#f33704"/>
+              <stop offset="1" stop-color="#6c1835"/>
+            </linearGradient>
+            <linearGradient id="flare" x1="0" y1=".64" x2="1" y2=".4">
+              <stop stop-color="#ff6d0d" stop-opacity="0"/><stop offset=".34" stop-color="#ffbc64"/>
+              <stop offset=".64" stop-color="#fff6c9"/><stop offset=".81" stop-color="#ffc667"/>
+              <stop offset="1" stop-color="#ff4d00"/>
+            </linearGradient>
+            <linearGradient id="silk" x1=".26" y1=".19" x2=".68" y2=".95">
+              <stop stop-color="#fff9df"/><stop offset=".28" stop-color="#ffac47"/>
+              <stop offset=".51" stop-color="#ff5912"/><stop offset=".78" stop-color="#ff4d00"/>
+              <stop offset="1" stop-color="#ff9c1e"/>
+            </linearGradient>
+            <path id="crest" d="M-40 430C220 432 330 308 573 360S850 387 932 191Q979 83 1170 -5"/>
+            <path id="fold" d="M300 445C571 293 724 450 871 300C996 171 942 114 1160 63"/>
+          </defs>
+          <g class="about-back">
+            <use href="#crest" fill="none" stroke="#ff8827" stroke-width="58" class="about-halo"/>
+            <path fill="url(#ember)" d="M-40 430C220 432 330 308 573 360S850 387 932 191Q979 83 1170 -5L1200 510H-40Z"/>
+            <use href="#crest" fill="none" stroke="url(#flare)" stroke-width="3"/>
+          </g>
+          <g class="about-front">
+            <path fill="url(#silk)" d="M300 445C571 293 724 450 871 300C996 171 942 114 1160 63L1180 480H300Z"/>
+            <use href="#fold" fill="none" stroke="#fff4ac" stroke-width="19" class="about-glow"/>
+            <use href="#fold" fill="none" stroke="url(#flare)" stroke-width="3"/>
+            <path fill="url(#ember)" d="M710 460C932 365 907 172 1180 171V500H710Z"/>
+            <path fill="none" stroke="url(#flare)" stroke-width="2" d="M610 459C939 394 900 154 1180 152"/>
+            <path fill="url(#silk)" d="M824 460C992 329 993 193 1190 190V490Z"/>
+          </g>
+        </svg>
+        <div class="container about" data-reveal>
+          <img src="assets/profile.jpeg" width="112" height="112" alt="Moeez Nadeem" loading="lazy" />
+          <div>
+            <h2 id="about-title" class="label">01 / About me</h2>
+            <p>I’m Moeez Nadeem, a self-taught developer from Sargodha, Pakistan.
+              I started coding in ninth grade. Now I build everything from storefronts to real-time chat apps.</p>
+            <a class="text-link" href="https://github.com/Moeez365" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </div>
-        <a class="text-link" href="https://github.com/Moeez365" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </section>
 
       <section id="services" aria-labelledby="services-title">
@@ -153,7 +189,7 @@
           <div class="container mw-wrap">
             <div class="section-head mw-head" data-reveal>
               <div><span class="label">04 / Work</span><h2 id="mw-title">Personal <em>projects.</em></h2></div>
-              <button type="button" class="mw-motion" title="Toggle project and contact animations" aria-pressed="true" aria-label="Project and contact animations" hidden><i aria-hidden="true"></i><span>Pause motion</span></button>
+              <button type="button" class="mw-motion" title="Toggle portfolio animations" aria-pressed="true" aria-label="Portfolio animations" hidden><i aria-hidden="true"></i><span>Pause motion</span></button>
             </div>
             <svg width="0" height="0" aria-hidden="true" style="position:absolute">
               <defs><g id="qr-pattern">
