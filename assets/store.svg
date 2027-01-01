@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 84">
+<defs>
+  <filter id="shadow" x="-40%" y="-40%" width="190%" height="190%"><feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#1b1d20" flood-opacity=".22"/></filter>
+  <linearGradient id="black" x2=".25" y2="1"><stop stop-color="#666"/><stop offset=".52" stop-color="#2b2b2d"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient>
+  <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#fbfbfb"/><stop offset="1" stop-color="#e4e6ea"/></linearGradient>
+  <linearGradient id="green" x2=".9" y2=".5"><stop stop-color="#d5f57e"/><stop offset="1" stop-color="#85b43e"/></linearGradient>
+  <linearGradient id="bolt" x2=".75" y2=".7"><stop stop-color="#71c7ff"/><stop offset="1" stop-color="#1849ed"/></linearGradient>
+  <linearGradient id="silver"><stop stop-color="#bfc1c6"/><stop offset=".25" stop-color="#fff"/><stop offset=".6" stop-color="#c6c9ce"/><stop offset=".9" stop-color="#989ba1"/><stop offset="1" stop-color="#d9dadd"/></linearGradient>
+</defs>
+<g filter="url(#shadow)" transform="rotate(-8 43 40)">
+<path d="M28 28C28 2 52-4 52 27M37 26C37 3 58 4 58 26" fill="none" stroke="#719641" stroke-width="3"/>
+<path d="M17 24 56 18 67 24 72 69 54 75 11 66Z" fill="url(#green)" stroke="#7da040"/>
+<path d="M56 18 67 24 72 69 54 75Z" fill="#709944"/><path d="M57 20 65 25 68 64 59 57Z" fill="#53782d"/>
+<path d="M18 25 55 19 53 73" stroke="#d3f288" fill="none"/>
+<path d="M45 32C30 25 19 40 31 48Q40 56 29 54L24 51 22 59C43 72 51 51 39 43Q29 35 43 40Z" fill="white"/></g>
+</svg>

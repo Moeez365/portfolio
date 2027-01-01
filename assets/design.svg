@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 84">
+<defs>
+  <filter id="shadow" x="-40%" y="-40%" width="190%" height="190%"><feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#1b1d20" flood-opacity=".22"/></filter>
+  <linearGradient id="black" x2=".25" y2="1"><stop stop-color="#666"/><stop offset=".52" stop-color="#2b2b2d"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient>
+  <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#fbfbfb"/><stop offset="1" stop-color="#e4e6ea"/></linearGradient>
+  <linearGradient id="green" x2=".9" y2=".5"><stop stop-color="#d5f57e"/><stop offset="1" stop-color="#85b43e"/></linearGradient>
+  <linearGradient id="bolt" x2=".75" y2=".7"><stop stop-color="#71c7ff"/><stop offset="1" stop-color="#1849ed"/></linearGradient>
+  <linearGradient id="silver"><stop stop-color="#bfc1c6"/><stop offset=".25" stop-color="#fff"/><stop offset=".6" stop-color="#c6c9ce"/><stop offset=".9" stop-color="#989ba1"/><stop offset="1" stop-color="#d9dadd"/></linearGradient>
+</defs>
+<g stroke="#b5b7ba" fill="none" stroke-width=".8"><circle cx="36" cy="36" r="18"/><ellipse cx="36" cy="36" rx="9" ry="18"/><path d="M18 36h36M21 26q15 7 30 0M21 46q15-7 30 0M36 18v36"/></g>
+<g stroke="#32aafa" stroke-width="1.6" fill="white"><rect x="9" y="9" width="54" height="54" fill="none"/><circle cx="9" cy="9" r="3"/><circle cx="9" cy="63" r="3"/><circle cx="63" cy="9" r="3"/><circle cx="63" cy="63" r="3"/></g>
+<g filter="url(#shadow)"><path d="M51 51Q49 47 54 49L79 59Q84 61 78 63L68 66 64 76Q62 81 60 76Z" fill="url(#black)" stroke="white" stroke-width="2"/><path d="M54 52l23 9-12 3Z" fill="#ffffff26"/></g>
+</svg>
