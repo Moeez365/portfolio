@@ -18,7 +18,7 @@
       if (modal.open) return;
       modal.showModal();
       modal.scrollTop = 0;
-      modal.querySelector('.mw-close').focus({ preventScroll: true });
+      modal.querySelector('.mw-dismiss').focus({ preventScroll: true });
       if (work.dataset.motion === 'on' && modal.animate) {
         modal.animate([{opacity:.3, transform:'translateY(16px) scale(.98)'},{opacity:1,transform:'none'}],
           {duration:330,easing:'cubic-bezier(.2,.85,.3,1)'});
@@ -82,36 +82,32 @@
     }
     const fallbacks=[];
     cards.forEach((card,i)=>{
-      const plane=card.querySelector('.mw-plane');
       const depth=card.querySelector('.mw-depth');
       const layer=card.querySelector('.mw-layer');
       const image=card.querySelector('.mw-visual');
       const right=i%2===1;
-      const strength=compact ? 12 : (right ? 58 : 36);
-      const inner=compact ? 3 : (right ? 7 : 4.6);
+      const inner=compact ? 1.5 : 2.5;
       if(hasGsap) {
         const tl=gsap.timeline({scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.72,invalidateOnRefresh:true}});
-        tl.fromTo(plane,{y:Math.min(14,strength)},{y:-strength*.72,ease:'none',duration:1},0)
-          .fromTo(depth,{yPercent:inner,rotation:right?3.4:-2.6},{yPercent:-inner,rotation:right?-3.4:2.6,ease:'none',duration:1},0);
+        tl.fromTo(depth,{yPercent:inner,rotation:right?1.5:-1.5},{yPercent:-inner,rotation:right?-1.5:1.5,ease:'none',duration:1},0);
         clean.push(()=>{tl.scrollTrigger?.kill();tl.kill()});
       } else {
         fallbacks.push(()=>{
           const r=card.getBoundingClientRect();
           const t=Math.min(1,Math.max(-1,2*(r.top+r.height/2-innerHeight/2)/(r.height+innerHeight)));
-          plane.style.transform='translate3d(0,'+(t>0?Math.min(strength,14)*t:strength*.72*t)+'px,0)';
-          depth.style.transform='translateY('+(inner*t)+'%) rotate('+(t*(right?3:-2))+'deg)';
+          depth.style.transform='translateY('+(inner*t)+'%) rotate('+(t*(right?1.5:-1.5))+'deg)';
         });
       }
       if (fine.matches && !compact && window.gsap) {
         const setters=['rotationX','rotationY','xPercent','yPercent','scale'].map(prop=>
           gsap.quickTo(layer,prop,{duration:.65,ease:'power3.out'}));
         function tilt(x,y,zoom) {
-          setters[0](-y*9);setters[1](x*12);setters[2](x*5);setters[3](y*4);setters[4](zoom);
+          setters[0](-y*9);setters[1](x*12);setters[2](x*3);setters[3](y*2);setters[4](zoom);
         }
         image.addEventListener('pointermove',e=>{
           if(e.pointerType==='touch') return;
           const r=image.getBoundingClientRect();
-          tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5,1.035);
+          tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5,1.02);
         },options);
         ['pointerleave','pointercancel','click'].forEach(name=>image.addEventListener(name,()=>tilt(0,0,1),options));
         clean.push(()=>setters.forEach(set=>set.tween.kill()));
@@ -119,7 +115,7 @@
       if(io) io.observe(card);else enter(card);
       clean.push(()=>{
         card.classList.remove('mw-in');
-        [plane,depth,layer].forEach(el=>el.style.removeProperty('transform'));
+        [depth,layer].forEach(el=>el.style.removeProperty('transform'));
       });
     });
     if(fallbacks.length) {

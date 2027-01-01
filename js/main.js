@@ -65,19 +65,15 @@
   setInterval(tick, 15000);
   $('#year').textContent = new Date().getFullYear();
 
-  const ribbon = $('.diagonal-ticker-wrap');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(({target,isIntersecting}) => {
-        if (target === ribbon) {
-          ribbon.classList.toggle('rolling',isIntersecting);
-        } else if (isIntersecting) {
+        if (isIntersecting) {
           target.classList.add('revealed');
           observer.unobserve(target);
         }
       });
     });
-    observer.observe(ribbon);
     all('[data-reveal]').forEach(el => observer.observe(el));
   }
 
