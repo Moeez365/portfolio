@@ -1,211 +1,1833 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fdfdfc">
-  <title>Moeez Nadeem — Full-stack developer</title>
-  <meta name="description" content="Moeez Nadeem, a full-stack developer in Sargodha, Pakistan. Web design, React apps, online stores and APIs. Explore four personal projects and try QuickChat.">
-  <link rel="canonical" href="https://moeez365.github.io/portfolio/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Moeez Nadeem — Full-stack developer">
-  <meta property="og:description" content="Web apps and online stores, built in Sargodha, Pakistan.">
-  <meta property="og:url" content="https://moeez365.github.io/portfolio/">
-  <meta property="og:image" content="https://moeez365.github.io/portfolio/assets/quickchat.jpg">
-  <meta property="og:image:alt" content="QuickChat's dark messaging interface with a shared mountain photo">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/portfolio.css">
-  <script src="js/portfolio.js" defer></script>
-</head>
-<body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
-    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 1 22 6.5v11L12 23 2 17.5v-11zM2 6.5 12 12l10-5.5M12 12v11M7 4l10 5.25"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol>
-  </svg>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="paper" id="top">
-    <header>
-      <a class="logo" href="#top" aria-label="Moeez Nadeem, home">mn<span>.</span></a>
-      <nav aria-label="Main">
-        <a href="#services">Services</a>
-        <a href="#selected-work">Work</a>
-        <a href="#about">About</a>
-      </nav>
-      <a class="pill" href="#contact">Let’s talk <svg class="ico"><use href="#arrow"/></svg></a>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="web_standard" name="shell-type" />
+    <title>Moeez — Full-Stack Developer</title>
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png" />
+    <link rel="shortcut icon" href="assets/Moeez-favicon.png" type="image/x-icon">
+    <meta
+      name="description"
+      content="Full-Stack Developer based in Sargodha, Pakistan — building fast, scalable web applications and custom e-commerce stores."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Space+Grotesk:wght@100..900&family=Syne:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind.config.js"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/projects.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
+    <script src="js/avatar.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/projects.js" defer></script>
+  </head>
+  <body
+    class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary selection:text-on-primary"
+  >
+    <!-- GSAP PRELOADER OVERLAY -->
+    <div id="preloader" class="preloader is-done" aria-hidden="true">
+      <div class="preloader-content">
+        <div class="preloader-tag">// PORTFOLIO · SARGODHA, PK</div>
+        <div class="preloader-title" aria-label="MOEEZ.">
+          <span class="preloader-char">M</span>
+          <span class="preloader-char">O</span>
+          <span class="preloader-char">E</span>
+          <span class="preloader-char">E</span>
+          <span class="preloader-char">Z</span>
+          <span class="preloader-char preloader-dot">.</span>
+        </div>
+        <div class="preloader-progress-wrap">
+          <div class="preloader-progress-track">
+            <div id="preloader-bar" class="preloader-progress-bar"></div>
+          </div>
+          <span id="preloader-count" class="preloader-count">00%</span>
+        </div>
+      </div>
+    </div>
+
+    <header
+      class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/85 backdrop-blur-md border-b border-outline-variant/30"
+    >
+      <div
+        class="h-16 max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin flex items-center justify-between"
+      >
+        <div class="flex items-center gap-space-md">
+          <a
+            class="flex items-center gap-space-sm group"
+            data-path="home"
+            href="#"
+            ><span
+              class="font-headline-sm text-headline-sm text-primary tracking-tight"
+              >MOEEZ</span
+            >
+            <div
+              class="hidden sm:flex items-center gap-1.5 pl-space-sm border-l border-outline-variant/40"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim animate-pulse"
+              ></span
+              ><span
+                class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider"
+                >[ dev / sargodha, pk ]</span
+              >
+            </div></a
+          >
+        </div>
+        <nav
+          class="hidden md:flex items-center gap-space-lg"
+          data-active-classes="bg-primary-container text-on-primary-container rounded-lg"
+        >
+          <a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="about"
+            href="#about"
+            >About</a
+          ><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="services"
+            href="#services"
+            >Services</a
+          ><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="stack"
+            href="#stack"
+            >Stack</a
+          ><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="selected-work"
+            href="#selected-work"
+            >Projects</a
+          ><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="contact"
+            href="#contact"
+            >Contact</a
+          >
+        </nav>
+        <div class="flex items-center gap-space-md">
+          <a
+            class="hidden sm:inline-flex items-center justify-center h-9 px-space-md font-body-sm text-body-sm bg-primary text-on-primary font-medium rounded hover:bg-primary-fixed transition-colors duration-150 shadow-sm"
+            href="https://wa.me/923083811132"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Hire Me</a
+          ><button
+            aria-label="Toggle Navigation Menu"
+            class="md:hidden inline-flex items-center justify-center p-2 text-on-surface-variant hover:text-primary focus:outline-none"
+            type="button"
+          >
+            <span class="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+          <div
+            class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-on-primary text-[18px]"
+              >person</span
+            >
+          </div>
+        </div>
+      </div>
     </header>
-    <main tabindex="-1" id="main">
-      <section class="hero-section ruled" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="role">Full-stack developer</p>
-          <h1 id="hero-title">Moeez<br><em>Nadeem</em><span>.</span></h1>
-          <p class="intro">I build web apps and online stores.</p>
-          <div class="actions">
-            <a class="pill dark" href="#selected-work">View work <svg class="ico"><use href="#down"/></svg></a>
-            <a class="link" href="https://github.com/Moeez365">GitHub <svg class="ico"><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-        <figure class="portrait-frame">
-          <div class="sun"></div>
-          <svg class="sketch" viewBox="0 0 133 84" fill="none" aria-hidden="true">
-            <path d="M4 54C22 21 65 4 71 25C77 50 36 70 37 44C38 19 96 5 123 71M101 62L124 74Q126 55 129 48"/>
-          </svg>
-          <svg class="rays" viewBox="0 0 72 62" fill="none" aria-hidden="true"><path d="M7 32 18 5M25 40 53 17M39 55 67 49"/></svg>
-          <img class="portrait" id="portrait-photo" src="assets/moeez.webp" width="1175" height="1215" fetchpriority="high" alt="Moeez Nadeem wearing glasses and a light waistcoat">
-          <div id="avatar-stage" hidden>
-            <canvas tabindex="0" role="img" aria-label="3D portrait. Drag or use left and right arrow keys to rotate. Home resets."></canvas>
-          </div>
-          <div class="portrait-tools">
-            <div class="avatar-controls" hidden>
-              <button data-turn="-1" aria-label="Rotate left">↶</button>
-              <button data-zoom>Close-up</button>
-              <button data-turn="1" aria-label="Rotate right">↷</button>
-            </div>
-            <button class="pill" id="portrait-toggle" aria-controls="avatar-stage" aria-expanded="false" hidden>
-              <svg class="ico"><use href="#cube"/></svg><span>View in 3D</span>
-            </button>
-          </div>
-          <p class="sr-only" id="portrait-status" role="status"></p>
-        </figure>
-      </section>
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main class="w-full pt-16 bg-surface min-h-[calc(100vh-16rem)]">
+          <div class="w-full">
+            <!-- HERO SECTION (STEEP DIAGONAL WHITE / BLACK SPLIT) -->
+            <section class="hero-section relative w-full">
+          <div class="hero-inner">
+            <div class="hero-split">
+              <!-- LEFT SIDE (WHITE ZONE): Minimal Text & CTAs -->
+              <div class="hero-left">
+                <div
+                  class="hero-kicker inline-flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1.5"
+                >
+                  <span
+                    class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"
+                  ></span>
+                  <span
+                    class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-wider"
+                    >// FULL-STACK DEVELOPER</span
+                  >
+                </div>
 
-      <section class="ruled" id="services" aria-labelledby="services-title">
-        <h2 id="services-title" data-reveal>What I <em>do</em><span>.</span></h2>
-        <div class="services">
-          <details class="service" data-reveal>
-            <summary>
-              <img src="assets/design.svg" alt="" width="88" height="84">
-              <span class="plus" aria-hidden="true"></span>
-              <span class="title">Web design</span>
-              <span class="description">I design responsive websites, from wireframes to polished screens.</span>
-            </summary>
-            <p>Layouts, typography and interactive prototypes.</p>
-          </details>
-          <details class="service" data-reveal>
-            <summary>
-              <img src="assets/dev.svg" alt="" width="88" height="84">
-              <span class="plus" aria-hidden="true"></span>
-              <span class="title">Development</span>
-              <span class="description">I build fast, interactive web apps with React.</span>
-            </summary>
-            <p>JavaScript, Tailwind CSS, GSAP and Socket.IO.</p>
-          </details>
-          <details class="service" data-reveal>
-            <summary>
-              <img src="assets/store.svg" alt="" width="88" height="84">
-              <span class="plus" aria-hidden="true"></span>
-              <span class="title">E-commerce</span>
-              <span class="description">I create custom Shopify and WooCommerce stores.</span>
-            </summary>
-            <p>Storefronts, product pages and theme customization.</p>
-          </details>
-          <details class="service" data-reveal>
-            <summary>
-              <img src="assets/api.svg" alt="" width="88" height="84">
-              <span class="plus" aria-hidden="true"></span>
-              <span class="title">Backend & APIs</span>
-              <span class="description">I connect apps to databases and real-time services.</span>
-            </summary>
-            <p>Node.js, Express, MongoDB and Redis.</p>
-          </details>
-        </div>
-      </section>
+                <div class="space-y-space-md">
+                  <h1
+                    class="font-display-xl text-display-xl-mobile md:text-display-xl text-primary font-medium tracking-tighter leading-none"
+                  >
+                    Hi, I'm <em>Moeez.</em>
+                  </h1>
+                  <p
+                    class="hero-subtitle font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary font-normal tracking-tight"
+                  >
+                    Building fast, scalable web apps and custom e-commerce
+                    stores.
+                  </p>
+                </div>
 
-      <section class="ruled" id="selected-work" aria-labelledby="work-title">
-        <h2 id="work-title" data-reveal>Selected <em>work</em><span>.</span></h2>
-        <div class="projects">
-          <details name="work" open data-reveal>
-            <summary><span class="num">01</span>QuickChat<small>Messaging</small><span class="plus"></span></summary>
-            <div class="project">
-              <img src="assets/quickchat.jpg" loading="lazy" width="1672" height="941" alt="QuickChat conversation with Ava and a shared mountain photo">
-              <div>
-                <p>Private chats, shared photos and live unread counts.</p>
-                <small>React · Socket.IO · MongoDB</small>
-                <div class="actions">
-                  <button class="pill dark" id="quickchat-jump" aria-haspopup="dialog" hidden>Try demo</button>
-                  <a class="link" href="https://github.com/Moeez365/chat-app">Source <svg class="ico"><use href="#arrow"/></svg></a>
+                <!-- Actions -->
+                <div
+                  class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md pt-space-xs"
+                >
+                  <a
+                    class="inline-flex items-center justify-center gap-space-xs px-space-lg py-3.5 bg-primary text-on-primary font-body-md text-body-md font-medium rounded hover:bg-primary-fixed transition-colors shadow-sm"
+                    href="https://wa.me/923083811132?text=Hi%20Moeez,%20I'd%20like%20to%20discuss%20a%20project"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <span>Hire Me</span>
+                    <span class="material-symbols-outlined text-[18px]"
+                      >arrow_outward</span
+                    >
+                  </a>
+                  <a
+                    class="inline-flex items-center justify-center gap-space-xs px-space-lg py-3.5 bg-surface-container hover:bg-surface-container-high text-on-surface font-body-md text-body-md transition-colors rounded"
+                    href="#selected-work"
+                  >
+                    <span>Projects</span>
+                    <span class="material-symbols-outlined text-[18px]"
+                      >south</span
+                    >
+                  </a>
+                </div>
+              </div>
+
+              <!-- RIGHT SIDE (DIAGONAL BLACK ZONE): Transparent Cutout Portrait -->
+              <div class="hero-right">
+                <div class="portrait-frame" role="group" aria-label="Interactive 3D portrait">
+                  <div class="avatar-stage">
+                    <canvas class="moeez-model" tabindex="0" role="img" aria-label="Full-body 3D portrait of Moeez in glasses and a cream kurta. Drag or use left and right arrow keys to rotate. Home resets the view.">
+                      Moeez Nadeem in silver glasses and a cream waistcoat.
+                    </canvas>
+                  </div>
+                  <div class="avatar-controls">
+                    <button type="button" data-turn="-1" aria-label="Rotate left">←</button>
+                    <span>Drag to rotate</span>
+                    <button type="button" data-turn="1" aria-label="Rotate right">→</button>
+                    <button type="button" data-zoom>Close-up</button>
+                  </div>
                 </div>
               </div>
             </div>
-          </details>
-          <details name="work" data-reveal>
-            <summary><span class="num">02</span>NexusOps Admin<small>E-commerce</small><span class="plus"></span></summary>
-            <div class="project">
-              <div><p>Manage products, collections and orders in one dashboard.</p><small>React · Node.js · BullMQ</small></div>
-              <a class="link" href="https://github.com/Moeez365/nexusops-admin">Source code <svg class="ico"><use href="#arrow"/></svg></a>
+          </div>
+        </section>
+        <!-- SECTION 01: IDENTITY / ABOUT -->
+        <section
+          class="w-full bg-surface-container-lowest py-space-3xl"
+          id="about"
+        >
+          <div
+            class="max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin"
+          >
+            <!-- Section Marker -->
+            <div class="flex items-center gap-space-sm pb-space-lg">
+              <span
+                class="font-code-sm text-code-sm text-tertiary-fixed-dim uppercase tracking-wider font-semibold"
+                >01 / IDENTITY</span
+              >
+              <span class="h-px w-12 bg-surface-variant"></span>
             </div>
-          </details>
-          <details name="work" data-reveal>
-            <summary><span class="num">03</span>Personal Unsplash<small>Photo library</small><span class="plus"></span></summary>
-            <div class="project">
-              <div><p>Save photos to multiple collections without duplicating files.</p><small>Redux Toolkit · Express · MongoDB</small></div>
-              <a class="link" href="https://github.com/Moeez365/personal-unsplash">Source code <svg class="ico"><use href="#arrow"/></svg></a>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl">
+              <!-- Left: Editorial Narrative -->
+              <div class="lg:col-span-7 space-y-space-md">
+                <h2
+                  class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight"
+                >
+                  Grounded in Sargodha. Building for the global web.
+                </h2>
+                <div
+                  class="space-y-space-md font-body-lg text-body-lg text-on-surface-variant leading-relaxed"
+                >
+                  <p>
+                    I am a developer based in Sargodha, Pakistan, currently
+                    learning and refining my craft as a Full-Stack Engineer. My
+                    journey started out of a genuine curiosity for how complex
+                    systems connect behind the screen. Rather than chasing
+                    shortcuts, I spend my hours breaking down technical
+                    problems, writing clean modular code, and understanding the
+                    engineering that powers modern web applications.
+                  </p>
+                  <!-- <p>
+                    My ambition is focused and deliberate: to build scalable,
+                    resilient digital products and steadily grow into working
+                    with world-class engineering teams at major technology
+                    companies. Every project is an exercise in structural
+                    discipline, performance profiling, and pixel-exact
+                    execution.
+                  </p> -->
+                </div>
+                <div class="pt-space-sm flex items-center gap-space-md">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="material-symbols-outlined text-tertiary-fixed-dim text-[20px]"
+                      >verified</span
+                    >
+                    <span
+                      class="font-body-sm text-body-sm text-on-surface font-medium"
+                      >Standards-Compliant Architecture</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="material-symbols-outlined text-tertiary-fixed-dim text-[20px]"
+                      >bolt</span
+                    >
+                    <span
+                      class="font-body-sm text-body-sm text-on-surface font-medium"
+                      >Zero-Bloat Performance</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Right: Technical Specification Panel -->
+              <div
+                class="lg:col-span-5 flex flex-col justify-between bg-surface-container p-space-lg rounded space-y-space-md"
+              >
+                <div class="flex items-center justify-between pb-space-sm">
+                  <span
+                    class="font-label-caps text-label-caps text-outline uppercase tracking-widest"
+                    >// SPECIFICATION DATA SHEET</span
+                  >
+                  <span
+                    class="font-code-sm text-code-sm text-tertiary-fixed-dim"
+                    >REV 2025.1</span
+                  >
+                </div>
+                <div
+                  class="space-y-space-md divide-y divide-surface-variant/40 font-body-sm text-body-sm"
+                >
+                  <div
+                    class="pt-space-xs flex justify-between items-start gap-space-sm"
+                  >
+                    <span class="text-on-surface-variant">Location:</span>
+                    <span
+                      class="text-right text-primary font-medium font-code-sm text-code-sm"
+                      >Sargodha, Punjab, PK (UTC+5)</span
+                    >
+                  </div>
+                  <div
+                    class="pt-space-xs flex justify-between items-start gap-space-sm"
+                  >
+                    <span class="text-on-surface-variant">Discipline:</span>
+                    <span class="text-right text-primary font-medium"
+                      >Full-Stack Web Engineering</span
+                    >
+                  </div>
+                  <div
+                    class="pt-space-xs flex justify-between items-start gap-space-sm"
+                  >
+                    <span class="text-on-surface-variant"
+                      >Core Philosophy:</span
+                    >
+                    <span class="text-right text-primary font-medium italic"
+                      >“Write code humans can read and machines can
+                      optimize.”</span
+                    >
+                  </div>
+                  <div
+                    class="pt-space-xs flex justify-between items-start gap-space-sm"
+                  >
+                    <span class="text-on-surface-variant"
+                      >Target Milestone:</span
+                    >
+                    <span class="text-right text-tertiary-fixed-dim font-medium"
+                      >Global Product-First Engineering Teams</span
+                    >
+                  </div>
+                  <div
+                    class="pt-space-xs flex justify-between items-start gap-space-sm"
+                  >
+                    <span class="text-on-surface-variant"
+                      >Working Modality:</span
+                    >
+                    <span class="text-right text-primary font-medium"
+                      >Async Autonomous / Full Remote</span
+                    >
+                  </div>
+                </div>
+                <!-- Location Indicator Visual -->
+                <div class="pt-space-md">
+                  <div
+                    class="w-full h-36 bg-cover bg-center rounded relative overflow-hidden"
+                    data-location="Sargodha, Pakistan"
+                    style="
+                      background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAzXemwSmzdVq9H0nQcjkbqfTvMZOUZjifkdwyjOA_58aP8FvGXvYBABD0NyCtS5UiEv3JlACNkFGfuwd6uEPQ9Km3A5SdY3ZszymtSB4qHsMgHwkP-nqCyz3fIVyxMO3-AOPfeIyTuq7cTdnufBY9__8UHJaY-lERf5GrAlRhvQ5x7lAUJTuAMmDDgAE7iaNeday65NNcAJSFeCSJDeRpisfOhq_Rjnk-kQA-NymxAN1q1U_qyKhBXYQ&quot;);
+                    "
+                  >
+                    <div
+                      class="absolute inset-0 bg-surface/60 backdrop-blur-xs flex items-end p-space-sm"
+                    >
+                      <span
+                        class="font-code-sm text-code-sm text-primary flex items-center gap-1.5 bg-surface-container-lowest/80 px-2 py-1 rounded"
+                      >
+                        <span
+                          class="material-symbols-outlined text-[14px] text-tertiary-fixed-dim"
+                          >location_on</span
+                        >
+                        32.0836° N, 72.6711° E · Sargodha PK
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </details>
-          <details name="work" data-reveal>
-            <summary><span class="num">04</span>QR Code Generator<small>Utility</small><span class="plus"></span></summary>
-            <div class="project">
-              <div><p>Create and download QR codes directly in your browser.</p><small>JavaScript · QRCode.js</small></div>
-              <a class="link" href="https://github.com/Moeez365/qr-code-generator">Source code <svg class="ico"><use href="#arrow"/></svg></a>
+          </div>
+        </section>
+        <!-- SECTION 02: CAPABILITIES / SERVICES -->
+        <section class="w-full py-space-3xl" id="services">
+          <div
+            class="max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin space-y-space-2xl"
+          >
+            <!-- Section Marker -->
+            <div
+              class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm"
+            >
+              <div class="space-y-space-xs">
+                <div class="flex items-center gap-space-sm">
+                  <span
+                    class="font-code-sm text-code-sm text-tertiary-fixed-dim uppercase tracking-wider font-semibold"
+                    >02 / CAPABILITIES</span
+                  >
+                  <span class="h-px w-12 bg-surface-variant"></span>
+                </div>
+                <h2
+                  class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight"
+                >
+                  Services engineered with purpose and performance.
+                </h2>
+              </div>
+              <p
+                class="font-body-md text-body-md text-on-surface-variant max-w-sm"
+              >
+                Deliberate solutions tailored to business viability, conversion,
+                and effortless scalability.
+              </p>
             </div>
-          </details>
-        </div>
-      </section>
+            <!-- Minimal Tabular Layout -->
+            <div class="space-y-space-sm">
+              <!-- Service 01 -->
+              <div
+                class="group bg-surface-container-low hover:bg-surface-container transition-colors rounded p-space-lg flex flex-col md:flex-row justify-between gap-space-md"
+              >
+                <div class="flex items-start gap-space-md md:w-1/3">
+                  <span
+                    class="font-code-sm text-code-sm text-tertiary-fixed-dim pt-1 font-semibold"
+                    >01 //</span
+                  >
+                  <div>
+                    <h3
+                      class="font-headline-sm text-headline-sm text-primary group-hover:text-tertiary-fixed-dim transition-colors"
+                    >
+                      Full-Stack Web Development
+                    </h3>
+                    <div
+                      class="font-label-caps text-label-caps uppercase text-outline tracking-wider pt-1"
+                    >
+                      Custom Dynamic Architectures
+                    </div>
+                  </div>
+                </div>
+                <div class="md:w-1/2 space-y-space-sm">
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Building complete, end-to-end web applications with modern
+                    frontend and backend architectures, resilient RESTful APIs,
+                    and seamless database models designed for high query
+                    throughput.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-space-xs">
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Component Modular</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >REST APIs</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Secure Auth</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Scalable DB</span
+                    >
+                  </div>
+                </div>
+                <div class="hidden md:flex items-center justify-end md:w-1/6">
+                  <span
+                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]"
+                    >arrow_forward</span
+                  >
+                </div>
+              </div>
+              <!-- Service 02 -->
+              <div
+                class="group bg-surface-container-low hover:bg-surface-container transition-colors rounded p-space-lg flex flex-col md:flex-row justify-between gap-space-md"
+              >
+                <div class="flex items-start gap-space-md md:w-1/3">
+                  <span
+                    class="font-code-sm text-code-sm text-tertiary-fixed-dim pt-1 font-semibold"
+                    >02 //</span
+                  >
+                  <div>
+                    <h3
+                      class="font-headline-sm text-headline-sm text-primary group-hover:text-tertiary-fixed-dim transition-colors"
+                    >
+                      Shopify Development
+                    </h3>
+                    <div
+                      class="font-label-caps text-label-caps uppercase text-outline tracking-wider pt-1"
+                    >
+                      Bespoke Liquid Stores
+                    </div>
+                  </div>
+                </div>
+                <div class="md:w-1/2 space-y-space-sm">
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Crafting custom, high-converting Liquid themes, seamless
+                    application integrations, and tailor-made e-commerce
+                    experiences uniquely designed around brand identity and
+                    checkout efficiency.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-space-xs">
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Custom Liquid</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Conversion Focused</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >App Config</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Speed Optimized</span
+                    >
+                  </div>
+                </div>
+                <div class="hidden md:flex items-center justify-end md:w-1/6">
+                  <span
+                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]"
+                    >arrow_forward</span
+                  >
+                </div>
+              </div>
+              <!-- Service 03 -->
+              <div
+                class="group bg-surface-container-low hover:bg-surface-container transition-colors rounded p-space-lg flex flex-col md:flex-row justify-between gap-space-md"
+              >
+                <div class="flex items-start gap-space-md md:w-1/3">
+                  <span
+                    class="font-code-sm text-code-sm text-tertiary-fixed-dim pt-1 font-semibold"
+                    >03 //</span
+                  >
+                  <div>
+                    <h3
+                      class="font-headline-sm text-headline-sm text-primary group-hover:text-tertiary-fixed-dim transition-colors"
+                    >
+                      WordPress Development
+                    </h3>
+                    <div
+                      class="font-label-caps text-label-caps uppercase text-outline tracking-wider pt-1"
+                    >
+                      Clean & Headless CMS
+                    </div>
+                  </div>
+                </div>
+                <div class="md:w-1/2 space-y-space-sm">
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Engineering custom responsive themes, headless CMS setups,
+                    and lean editorial architectures without bloated plugins or
+                    unnecessary dependencies.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-space-xs">
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Zero-Plugin Bloat</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Custom PHP</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Editorial Ease</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Strict Security</span
+                    >
+                  </div>
+                </div>
+                <div class="hidden md:flex items-center justify-end md:w-1/6">
+                  <span
+                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]"
+                    >arrow_forward</span
+                  >
+                </div>
+              </div>
+              <!-- Service 04 -->
+              <div
+                class="group bg-surface-container-low hover:bg-surface-container transition-colors rounded p-space-lg flex flex-col md:flex-row justify-between gap-space-md"
+              >
+                <div class="flex items-start gap-space-md md:w-1/3">
+                  <span
+                    class="font-code-sm text-code-sm text-tertiary-fixed-dim pt-1 font-semibold"
+                    >04 //</span
+                  >
+                  <div>
+                    <h3
+                      class="font-headline-sm text-headline-sm text-primary group-hover:text-tertiary-fixed-dim transition-colors"
+                    >
+                      E-commerce Websites
+                    </h3>
+                    <div
+                      class="font-label-caps text-label-caps uppercase text-outline tracking-wider pt-1"
+                    >
+                      Storefront Engineering
+                    </div>
+                  </div>
+                </div>
+                <div class="md:w-1/2 space-y-space-sm">
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Architecting modern digital storefronts focused on
+                    frictionless checkout funnels, lightning-fast load times,
+                    and conversion psychology engineered to maximize cart value.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-space-xs">
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Frictionless Checkout</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Mobile-First UI</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Payment Gateways</span
+                    >
+                  </div>
+                </div>
+                <div class="hidden md:flex items-center justify-end md:w-1/6">
+                  <span
+                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]"
+                    >arrow_forward</span
+                  >
+                </div>
+              </div>
+              <!-- Service 05 -->
+              <div
+                class="group bg-surface-container-low hover:bg-surface-container transition-colors rounded p-space-lg flex flex-col md:flex-row justify-between gap-space-md"
+              >
+                <div class="flex items-start gap-space-md md:w-1/3">
+                  <span
+                    class="font-code-sm text-code-sm text-tertiary-fixed-dim pt-1 font-semibold"
+                    >05 //</span
+                  >
+                  <div>
+                    <h3
+                      class="font-headline-sm text-headline-sm text-primary group-hover:text-tertiary-fixed-dim transition-colors"
+                    >
+                      Website Redesign
+                    </h3>
+                    <div
+                      class="font-label-caps text-label-caps uppercase text-outline tracking-wider pt-1"
+                    >
+                      Modernization Audits
+                    </div>
+                  </div>
+                </div>
+                <div class="md:w-1/2 space-y-space-sm">
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Auditing, refactoring, and re-engineering outdated web
+                    presences into sharp, contemporary, and high-performance
+                    digital platforms that command market credibility.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-space-xs">
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >95+ Lighthouse</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >Modern Aesthetics</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-outline-variant bg-surface-variant/40 px-2 py-0.5 rounded"
+                      >SEO Preserved</span
+                    >
+                  </div>
+                </div>
+                <div class="hidden md:flex items-center justify-end md:w-1/6">
+                  <span
+                    class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]"
+                    >arrow_forward</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- SECTION 03: ARSENAL / SKILLS -->
+        <section
+          class="w-full bg-surface-container-lowest py-space-3xl"
+          id="stack"
+        >
+          <div
+            class="max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin space-y-space-2xl"
+          >
+            <!-- Section Marker -->
+            <div class="space-y-space-xs">
+              <div class="flex items-center gap-space-sm">
+                <span
+                  class="font-code-sm text-code-sm text-tertiary-fixed-dim uppercase tracking-wider font-semibold"
+                  >03 / ARSENAL</span
+                >
+                <span class="h-px w-12 bg-surface-variant"></span>
+              </div>
+              <h2
+                class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight"
+              >
+                The modern stack I use to build robust software.
+              </h2>
+              <p
+                class="font-body-md text-body-md text-on-surface-variant max-w-lg"
+              >
+                No vanity bars or arbitrary metrics. Only production-tested
+                technologies leveraged for speed, security, and developer
+                clarity.
+              </p>
+            </div>
+            <!-- Domain Matrix Grid -->
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md"
+            >
+              <!-- Category: Frontend -->
+              <div
+                class="bg-surface-container p-space-md rounded space-y-space-md flex flex-col justify-between"
+              >
+                <div class="space-y-space-sm">
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-outline tracking-wider"
+                      >// DOMAIN 01</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-tertiary-fixed-dim text-[18px]"
+                      >terminal</span
+                    >
+                  </div>
+                  <h3 class="font-headline-sm text-headline-sm text-primary">
+                    Frontend
+                  </h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Responsive, accessible, and reactive user interfaces.
+                  </p>
+                </div>
+                <div class="space-y-2 pt-space-xs">
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >HTML5 & CSS3</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Layout & Flex</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >JavaScript (ES6+)</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Modern Core</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >React.js</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-tertiary-fixed-dim"
+                      >Component State</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >Tailwind CSS</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Design Tokens</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Category: Backend -->
+              <div
+                class="bg-surface-container p-space-md rounded space-y-space-md flex flex-col justify-between"
+              >
+                <div class="space-y-space-sm">
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-outline tracking-wider"
+                      >// DOMAIN 02</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-tertiary-fixed-dim text-[18px]"
+                      >dns</span
+                    >
+                  </div>
+                  <h3 class="font-headline-sm text-headline-sm text-primary">
+                    Backend
+                  </h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Performant event-driven servers and relational structures.
+                  </p>
+                </div>
+                <div class="space-y-2 pt-space-xs">
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >Node.js</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Async Runtime</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >Express.js</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-tertiary-fixed-dim"
+                      >Routing & APIs</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >MongoDB</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Document Store</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >Mongoose ORM</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Schema Validation</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Category: Platforms -->
+              <div
+                class="bg-surface-container p-space-md rounded space-y-space-md flex flex-col justify-between"
+              >
+                <div class="space-y-space-sm">
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-outline tracking-wider"
+                      >// DOMAIN 03</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-tertiary-fixed-dim text-[18px]"
+                      >storefront</span
+                    >
+                  </div>
+                  <h3 class="font-headline-sm text-headline-sm text-primary">
+                    Platforms
+                  </h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Marketplace engines tailored to brand commerce.
+                  </p>
+                </div>
+                <div class="space-y-2 pt-space-xs">
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >Shopify / Liquid</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-tertiary-fixed-dim"
+                      >Custom Themes</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >WordPress</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Headless & Custom</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >WooCommerce</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Payment Flows</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >Shopify Apps</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Integration</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Category: Ecosystem & Tools -->
+              <div
+                class="bg-surface-container p-space-md rounded space-y-space-md flex flex-col justify-between"
+              >
+                <div class="space-y-space-sm">
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-outline tracking-wider"
+                      >// DOMAIN 04</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-tertiary-fixed-dim text-[18px]"
+                      >build</span
+                    >
+                  </div>
+                  <h3 class="font-headline-sm text-headline-sm text-primary">
+                    Ecosystem
+                  </h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Tooling pipeline ensuring CI/CD velocity.
+                  </p>
+                </div>
+                <div class="space-y-2 pt-space-xs">
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >Git & GitHub</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Version Control</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >Postman</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >API Validation</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >Cloudinary</span
+                    >
+                    <span
+                      class="font-code-sm text-code-sm text-tertiary-fixed-dim"
+                      >Asset CDN</span
+                    >
+                  </div>
+                  <div
+                    class="p-2 bg-surface-container-low rounded flex items-center justify-between"
+                  >
+                    <span class="font-code-sm text-code-sm text-on-surface"
+                      >Vercel Deploy</span
+                    >
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >Edge Pipeline</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-      <section id="about" class="ruled" aria-labelledby="about-title">
-        <h2 id="about-title" data-reveal>About <em>me</em><span>.</span></h2>
-        <div class="bio" data-reveal>
-          <img src="assets/profile.jpeg" width="90" height="90" alt="Moeez Nadeem" loading="lazy">
-          <div>
-            <p>I’m a self-taught developer from Sargodha, Pakistan. I’ve been building for the web since ninth grade.</p>
-            <small>Local time &nbsp; <time id="clock">UTC+5</time></small>
+        <!-- CROSSED DIAGONAL KINETIC MARQUEE STAGE (BETWEEN ARSENAL & SELECTED WORK) -->
+        <div
+          class="diagonal-ticker-wrap"
+          aria-label="Core engineering capabilities"
+        >
+          <!-- Ribbon 2 (Crossing Opposite: Right -> Left) -->
+          <div
+            class="diagonal-ticker diagonal-ticker-secondary"
+            aria-hidden="true"
+          >
+            <div
+              class="diagonal-ticker-track"
+              id="diagonal-ticker-track-reverse"
+            >
+              <div class="diagonal-ticker-group">
+                <span>CLEAN MODULAR CODE</span>
+                <span class="ticker-sep">✦</span>
+                <span>ZERO-BLOAT PERFORMANCE</span>
+                <span class="ticker-sep">✦</span>
+                <span>95+ LIGHTHOUSE AUDITS</span>
+                <span class="ticker-sep">✦</span>
+                <span>RESTFUL API ENGINEERING</span>
+                <span class="ticker-sep">✦</span>
+                <span>MONGODB &amp; EXPRESS.JS</span>
+                <span class="ticker-sep">✦</span>
+                <span>BESPOKE STOREFRONTS</span>
+                <span class="ticker-sep">✦</span>
+                <span>SARGODHA, PK · UTC+5</span>
+                <span class="ticker-sep">✦</span>
+              </div>
+              <div class="diagonal-ticker-group">
+                <span>CLEAN MODULAR CODE</span>
+                <span class="ticker-sep">✦</span>
+                <span>ZERO-BLOAT PERFORMANCE</span>
+                <span class="ticker-sep">✦</span>
+                <span>95+ LIGHTHOUSE AUDITS</span>
+                <span class="ticker-sep">✦</span>
+                <span>RESTFUL API ENGINEERING</span>
+                <span class="ticker-sep">✦</span>
+                <span>MONGODB &amp; EXPRESS.JS</span>
+                <span class="ticker-sep">✦</span>
+                <span>BESPOKE STOREFRONTS</span>
+                <span class="ticker-sep">✦</span>
+                <span>SARGODHA, PK · UTC+5</span>
+                <span class="ticker-sep">✦</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ribbon 1 (Primary Foreground: Left -> Right) -->
+          <div class="diagonal-ticker diagonal-ticker-primary">
+            <div class="diagonal-ticker-track" id="diagonal-ticker-track">
+              <div class="diagonal-ticker-group">
+                <span>FULL-STACK ARCHITECTURE</span>
+                <span class="ticker-sep">✦</span>
+                <span>CUSTOM SHOPIFY &amp; LIQUID</span>
+                <span class="ticker-sep">✦</span>
+                <span>SCALABLE WEB APPS</span>
+                <span class="ticker-sep">✦</span>
+                <span>HIGH-CONVERTING E-COMMERCE</span>
+                <span class="ticker-sep">✦</span>
+                <span>REACT &amp; NODE.JS SYSTEMS</span>
+                <span class="ticker-sep">✦</span>
+                <span>HEADLESS WORDPRESS</span>
+                <span class="ticker-sep">✦</span>
+                <span>AVAILABLE FOR SELECT PROJECTS</span>
+                <span class="ticker-sep">✦</span>
+              </div>
+              <div class="diagonal-ticker-group" aria-hidden="true">
+                <span>FULL-STACK ARCHITECTURE</span>
+                <span class="ticker-sep">✦</span>
+                <span>CUSTOM SHOPIFY &amp; LIQUID</span>
+                <span class="ticker-sep">✦</span>
+                <span>SCALABLE WEB APPS</span>
+                <span class="ticker-sep">✦</span>
+                <span>HIGH-CONVERTING E-COMMERCE</span>
+                <span class="ticker-sep">✦</span>
+                <span>REACT &amp; NODE.JS SYSTEMS</span>
+                <span class="ticker-sep">✦</span>
+                <span>HEADLESS WORDPRESS</span>
+                <span class="ticker-sep">✦</span>
+                <span>AVAILABLE FOR SELECT PROJECTS</span>
+                <span class="ticker-sep">✦</span>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
-      <section id="contact" class="ruled" aria-labelledby="contact-title">
-        <h2 id="contact-title" data-reveal>Let’s <em>talk</em><span>.</span></h2>
-        <div class="contact-links" data-reveal>
-          <div class="email">
-            <a id="contact-email" href="mailto:moeeznadeem58@gmail.com">moeeznadeem58@gmail.com</a>
-            <button id="copy-email" aria-label="Copy email address" hidden><svg class="ico"><use href="#copy"/></svg></button>
-            <span role="status" id="copy-status"></span>
-          </div>
-          <a class="pill dark" href="https://wa.me/923083811132">WhatsApp <svg class="ico"><use href="#arrow"/></svg></a>
-        </div>
-      </section>
-    </main>
-    <footer class="ruled">
-      <a class="logo" href="#top" aria-label="Moeez Nadeem, home">mn<span>.</span></a>
-      <a href="https://github.com/Moeez365">GitHub</a>
-      <a href="https://www.instagram.com/moeez.codes/">Instagram</a>
-      <a class="link" href="#top">Back to top <svg class="ico up"><use href="#down"/></svg></a>
-    </footer>
-  </div>
 
-  <dialog id="quickchat-demo" aria-labelledby="demo-title">
-    <form method="dialog"><button aria-label="Close demo">×</button></form>
-    <h3 id="demo-title">QuickChat</h3>
-    <small>Local demo · Switch chats to read messages.</small>
-    <div class="demo-app">
-      <div class="chats" role="group" aria-label="Conversations">
-        <button data-chat="leo" aria-pressed="true">Leo</button>
-        <button data-chat="ava" aria-pressed="false">Ava <span id="chat-unread" hidden>0</span></button>
+        <!-- Personal projects -->
+        <section id="selected-work" class="mw" aria-labelledby="mw-title">
+          <div class="mw-wrap">
+            <div class="mw-head">
+              <h2 id="mw-title">Personal projects<span>.</span></h2>
+              <button type="button" class="mw-motion" aria-pressed="true" aria-label="Project motion" hidden><i aria-hidden="true"></i><span>Pause motion</span></button>
+            </div>
+            <div class="mw-list">
+              <article class="mw-card" data-kind="personal" aria-labelledby="mw-2">
+                <div class="mw-plane">
+                  <figure class="mw-visual v0">
+                    <div class="mw-art v0" aria-hidden="true">
+                      <div class="mw-depth">
+                <div class="mw-drift">
+                <div class="mw-layer">
+                <div class="dashboard" aria-hidden="true">
+                <div class="side">NexusOps<br>
+                <small>Overview<br>Orders<br>Products<br>Customers<br>Analytics</small>
+                </div>
+                <div class="chart">
+                <b>Sales overview · Demo</b>
+                <div class="summary">
+                <span>Revenue<br>
+                <strong>$24,810</strong>
+                </span>
+                <span>Orders<br>
+                <strong>418</strong>
+                </span>
+                </div>
+                <svg viewBox="0 0 300 94" width="100%" fill="none">
+                <defs>
+                <linearGradient id="graph" x2="0" y2="1">
+                <stop stop-color="#6486ff" stop-opacity=".6"/>
+                <stop offset="1" stop-color="#6486ff" stop-opacity=".02"/>
+                </linearGradient>
+                </defs>
+                <path d="M0 75 Q20 84 30 60 T65 54 T100 40 T140 47 T180 29 T220 34 T265 25 T300 4V94H0Z" fill="url(#graph)"/>
+                <path d="M0 75 Q20 84 30 60 T65 54 T100 40 T140 47 T180 29 T220 34 T265 25 T300 4" pathLength="1" stroke="#3151f5" stroke-width="3"/>
+                </svg>
+                <b>Recent orders</b>
+                <div class="table">
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                    </div>
+                    <button type="button" class="mw-hit" tabindex="-1" aria-label="Open NexusOps Admin case study" aria-haspopup="dialog" hidden>
+                </button>
+                  </figure>
+                </div>
+                <div class="mw-body">
+                  <div class="mw-type">E-commerce dashboard</div>
+                  <h3 id="mw-2">NexusOps Admin</h3>
+                  <p>A workspace for managing a store’s catalog, orders and sales data.</p>
+                  <div class="mw-cta">
+                    <button class="mw-open" type="button" aria-label="Case study for NexusOps Admin" aria-haspopup="dialog" hidden>Case study</button>
+                    <a class="mw-link" href="https://github.com/Moeez365/nexusops-admin" target="_blank" rel="noopener noreferrer" aria-label="NexusOps Admin GitHub (new tab)">GitHub</a>
+                  </div>
+                  <dialog aria-labelledby="mw-study-2">
+                    <div class="mw-type">E-commerce dashboard</div>
+                    <h3 id="mw-study-2">NexusOps Admin</h3>
+                    <div class="mw-stack"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>BullMQ</span></div>
+                    <p><strong>What happens when a store manager marks an order as shipped and the server rejects the change?</strong></p>
+                    <p>I update the order in React as soon as the manager changes its status. If the API rejects the update, the interface restores the previous status. The orders endpoint also paginates results so each page only requests the rows it needs.</p>
+                    <p>On the catalog side, a BullMQ worker generates product embeddings in the background. That keeps the product form independent of the time it takes an AI service to respond.</p>
+                    <div class="mw-cta">
+                      <form method="dialog"><button class="mw-close" type="submit" autofocus>Close</button></form>
+                      <a class="mw-link" href="https://github.com/Moeez365/nexusops-admin" target="_blank" rel="noopener noreferrer" aria-label="NexusOps Admin GitHub (new tab)">GitHub</a>
+                    </div>
+                  </dialog>
+                </div>
+              </article>
+              <article class="mw-card" data-kind="personal" aria-labelledby="mw-3">
+                <div class="mw-plane">
+                  <figure class="mw-visual v1">
+                    <div class="mw-art v1" aria-hidden="true">
+                      <div class="mw-depth">
+                <div class="mw-drift">
+                <div class="mw-layer">
+                <div class="photos" aria-hidden="true">
+                <svg viewBox="0 0 190 250">
+                <defs>
+                <linearGradient id="sun0" x2=".2" y2="1">
+                <stop stop-color="#536695"/>
+                <stop offset=".58" stop-color="#eac7fe"/>
+                <stop offset="1" stop-color="#fef2df"/>
+                </linearGradient>
+                </defs>
+                <path fill="url(#sun0)" d="M0 0H190V250H0Z"/>
+                <circle cx="58" cy="72" r="22" fill="#ffefd4"/>
+                <path d="M0 250V115 L0 124 L5 125 L10 127 L15 126 L20 129 L25 124 L30 128 L35 122 L40 128 L45 122 L50 128 L55 123 L60 131 L65 127 L70 133 L75 130 L80 134 L85 131 L90 133 L95 130 L100 127 L105 125 L110 119 L115 117 L120 109 L125 109 L130 100 L135 102 L140 95 L145 99 L150 93 L155 100 L160 96 L165 103 L170 101 L175 107 L180 106 L185 111 L190 111 L195 113 V250Z" fill="#392b50" opacity="0.2"/>
+                <path d="M0 250V139 L0 150 L5 147 L10 148 L15 148 L20 147 L25 149 L30 146 L35 150 L40 145 L45 148 L50 141 L55 144 L60 135 L65 137 L70 128 L75 130 L80 121 L85 123 L90 117 L95 120 L100 118 L105 121 L110 122 L115 126 L120 130 L125 132 L130 139 L135 139 L140 146 L145 144 L150 151 L155 146 L160 152 L165 146 L170 152 L175 146 L180 151 L185 146 L190 151 L195 149 V250Z" fill="#392b50" opacity="0.38"/>
+                <path d="M0 250V163 L0 159 L5 162 L10 157 L15 158 L20 154 L25 152 L30 150 L35 147 L40 148 L45 145 L50 149 L55 147 L60 155 L65 153 L70 163 L75 161 L80 172 L85 170 L90 180 L95 178 L100 184 L105 182 L110 185 L115 182 L120 183 L125 180 L130 178 L135 178 L140 174 L145 177 L150 172 L155 177 L160 172 L165 178 L170 173 L175 179 L180 173 L185 178 L190 171 L195 173 V250Z" fill="#392b50" opacity="0.56"/>
+                <path d="M0 250V187 L0 184 L5 180 L10 187 L15 186 L20 194 L25 195 L30 201 L35 204 L40 208 L45 211 L50 212 L55 215 L60 212 L65 215 L70 208 L75 210 L80 202 L85 204 L90 195 L95 198 L100 190 L105 194 L110 188 L115 192 L120 188 L125 191 L130 189 L135 190 L140 189 L145 187 L150 187 L155 183 L160 184 L165 177 L170 179 L175 171 L180 175 L185 168 L190 173 L195 168 V250Z" fill="#392b50" opacity="0.74"/>
+                <path d="M0 250V211 L0 235 L5 242 L10 235 L15 239 L20 231 L25 232 L30 224 L35 223 L40 216 L45 214 L50 210 L55 207 L60 206 L65 203 L70 205 L75 202 L80 207 L85 203 L90 209 L95 204 L100 211 L105 204 L110 210 L115 203 L120 207 L125 201 L130 205 L135 201 L140 203 L145 203 L150 205 L155 208 L160 210 L165 216 L170 218 L175 226 L180 226 L185 235 L190 232 L195 240 V250Z" fill="#392b50" opacity="0.9199"/>
+                </svg>
+                <svg viewBox="0 0 190 250">
+                <defs>
+                <linearGradient id="sun1" x2=".2" y2="1">
+                <stop stop-color="#5884b7"/>
+                <stop offset=".58" stop-color="#b6def9"/>
+                <stop offset="1" stop-color="#fef2df"/>
+                </linearGradient>
+                </defs>
+                <path fill="url(#sun1)" d="M0 0H190V250H0Z"/>
+                <circle cx="91" cy="83" r="27" fill="#ffefd4"/>
+                <path d="M0 250V115 L0 127 L5 122 L10 119 L15 112 L20 111 L25 104 L30 105 L35 98 L40 103 L45 97 L50 103 L55 99 L60 106 L65 102 L70 109 L75 105 L80 110 L85 107 L90 109 L95 108 L100 107 L105 108 L110 106 L115 108 L120 106 L125 112 L130 110 L135 118 L140 116 L145 126 L150 124 L155 134 L160 132 L165 140 L170 136 L175 141 L180 137 L185 139 L190 134 L195 132 V250Z" fill="#173858" opacity="0.2"/>
+                <path d="M0 250V139 L0 122 L5 122 L10 126 L15 129 L20 132 L25 136 L30 136 L35 142 L40 139 L45 145 L50 140 L55 146 L60 140 L65 146 L70 140 L75 147 L80 143 L85 149 L90 147 L95 153 L100 154 L105 158 L110 160 L115 161 L120 163 L125 162 L130 164 L135 158 L140 159 L145 151 L150 152 L155 142 L160 143 L165 133 L170 135 L175 127 L180 131 L185 125 L190 129 L195 126 V250Z" fill="#173858" opacity="0.38"/>
+                <path d="M0 250V163 L0 176 L5 181 L10 177 L15 179 L20 176 L25 176 L30 176 L35 175 L40 177 L45 175 L50 180 L55 176 L60 183 L65 178 L70 184 L75 178 L80 183 L85 175 L90 178 L95 169 L100 169 L105 161 L110 160 L115 153 L120 151 L125 148 L130 146 L135 146 L140 144 L145 148 L150 146 L155 153 L160 151 L165 159 L170 156 L175 164 L180 160 L185 167 L190 162 L195 167 V250Z" fill="#173858" opacity="0.56"/>
+                <path d="M0 250V187 L0 199 L5 193 L10 198 L15 194 L20 198 L25 194 L30 196 L35 193 L40 192 L45 190 L50 185 L55 184 L60 177 L65 178 L70 170 L75 173 L80 166 L85 172 L90 166 L95 174 L100 171 L105 180 L110 179 L115 188 L120 188 L125 194 L130 195 L135 199 L140 200 L145 200 L150 202 L155 199 L160 202 L165 198 L170 202 L175 197 L180 203 L185 198 L190 205 L195 201 V250Z" fill="#173858" opacity="0.74"/>
+                <path d="M0 250V211 L0 204 L5 209 L10 201 L15 204 L20 197 L25 201 L30 196 L35 200 L40 198 L45 202 L50 204 L55 208 L60 213 L65 216 L70 223 L75 224 L80 232 L85 230 L90 237 L95 232 L100 238 L105 231 L110 235 L115 228 L120 231 L125 225 L130 227 L135 222 L140 224 L145 222 L150 223 L155 224 L160 223 L165 225 L170 222 L175 225 L180 219 L185 221 L190 213 L195 215 V250Z" fill="#173858" opacity="0.9199"/>
+                </svg>
+                <svg viewBox="0 0 190 250">
+                <defs>
+                <linearGradient id="sun2" x2=".2" y2="1">
+                <stop stop-color="#cd6f61"/>
+                <stop offset=".58" stop-color="#ffc498"/>
+                <stop offset="1" stop-color="#fef2df"/>
+                </linearGradient>
+                </defs>
+                <path fill="url(#sun2)" d="M0 0H190V250H0Z"/>
+                <circle cx="124" cy="94" r="32" fill="#ffefd4"/>
+                <path d="M0 250V115 L0 102 L5 101 L10 103 L15 102 L20 107 L25 106 L30 114 L35 114 L40 124 L45 122 L50 132 L55 130 L60 138 L65 134 L70 140 L75 135 L80 138 L85 133 L90 132 L95 128 L100 126 L105 124 L110 120 L115 122 L120 117 L125 121 L130 116 L135 121 L140 116 L145 121 L150 115 L155 119 L160 112 L165 115 L170 107 L175 108 L180 101 L185 101 L190 96 L195 95 V250Z" fill="#813327" opacity="0.2"/>
+                <path d="M0 250V139 L0 159 L5 160 L10 163 L15 164 L20 164 L25 164 L30 160 L35 160 L40 153 L45 153 L50 144 L55 146 L60 137 L65 140 L70 132 L75 136 L80 130 L85 135 L90 131 L95 135 L100 133 L105 135 L110 134 L115 133 L120 133 L125 129 L130 130 L135 125 L140 128 L145 122 L150 127 L155 122 L160 129 L165 125 L170 134 L175 133 L180 142 L185 142 L190 151 L195 151 V250Z" fill="#813327" opacity="0.38"/>
+                <path d="M0 250V163 L0 163 L5 163 L10 155 L15 154 L20 150 L25 149 L30 149 L35 148 L40 151 L45 149 L50 155 L55 152 L60 159 L65 155 L70 162 L75 156 L80 163 L85 156 L90 162 L95 156 L100 161 L105 157 L110 162 L115 161 L120 165 L125 168 L130 171 L135 176 L140 178 L145 184 L150 184 L155 190 L160 187 L165 192 L170 186 L175 190 L180 181 L185 183 L190 174 L195 175 V250Z" fill="#813327" opacity="0.56"/>
+                <path d="M0 250V187 L0 180 L5 178 L10 186 L15 185 L20 192 L25 191 L30 194 L35 194 L40 195 L45 195 L50 194 L55 196 L60 193 L65 198 L70 194 L75 201 L80 198 L85 206 L90 202 L95 211 L100 207 L105 214 L110 210 L115 214 L120 209 L125 209 L130 204 L135 201 L140 197 L145 191 L150 189 L155 182 L160 182 L165 175 L170 179 L175 173 L180 178 L185 173 L190 181 L195 176 V250Z" fill="#813327" opacity="0.74"/>
+                <path d="M0 250V211 L0 227 L5 232 L10 225 L15 229 L20 223 L25 228 L30 224 L35 228 L40 226 L45 229 L50 229 L55 229 L60 230 L65 228 L70 229 L75 224 L80 225 L85 216 L90 217 L95 207 L100 209 L105 199 L110 202 L115 194 L120 197 L125 192 L130 197 L135 195 L140 200 L145 201 L150 205 L155 208 L160 210 L165 214 L170 213 L175 218 L180 214 L185 220 L190 214 L195 220 V250Z" fill="#813327" opacity="0.9199"/>
+                </svg>
+                </div>
+                </div>
+                </div>
+                </div>
+                    </div>
+                    <button type="button" class="mw-hit" tabindex="-1" aria-label="Open Personal Unsplash case study" aria-haspopup="dialog" hidden>
+                </button>
+                  </figure>
+                </div>
+                <div class="mw-body">
+                  <div class="mw-type">Photo library</div>
+                  <h3 id="mw-3">Personal Unsplash</h3>
+                  <p>A personal photo library for collecting images and organizing them into sets.</p>
+                  <div class="mw-cta">
+                    <button class="mw-open" type="button" aria-label="Case study for Personal Unsplash" aria-haspopup="dialog" hidden>Case study</button>
+                    <a class="mw-link" href="https://github.com/Moeez365/personal-unsplash" target="_blank" rel="noopener noreferrer" aria-label="Personal Unsplash GitHub (new tab)">GitHub</a>
+                  </div>
+                  <dialog aria-labelledby="mw-study-3">
+                    <div class="mw-type">Photo library</div>
+                    <h3 id="mw-study-3">Personal Unsplash</h3>
+                    <div class="mw-stack"><span>React</span><span>Redux Toolkit</span><span>Express</span><span>MongoDB</span></div>
+                    <p><strong>How can a photo belong to several collections without duplicating the image record?</strong></p>
+                    <p>I store each photo once and keep a list of image IDs in each collection. Removing a photo from a set only changes that list, so other collections keep the same image.</p>
+                    <p>The API resolves a page of references at a time with Mongoose. On the frontend, Redux Toolkit keeps the collection picker and gallery in sync.</p>
+                    <div class="mw-cta">
+                      <form method="dialog"><button class="mw-close" type="submit" autofocus>Close</button></form>
+                      <a class="mw-link" href="https://github.com/Moeez365/personal-unsplash" target="_blank" rel="noopener noreferrer" aria-label="Personal Unsplash GitHub (new tab)">GitHub</a>
+                    </div>
+                  </dialog>
+                </div>
+              </article>
+              <article class="mw-card mw-chat" data-kind="personal" aria-labelledby="mw-chat-title">
+                <div class="mw-plane">
+                  <figure class="mw-visual v3">
+                    <div class="mw-art v3">
+                      <div class="mw-depth">
+                        <div class="mw-drift">
+                          <div class="mw-layer">
+                            <img class="mw-chat-screen" src="assets/quickchat.jpg" width="1672" height="941"
+                                 loading="lazy" decoding="async" alt="QuickChat demo conversation with a shared mountain photo, contact list and media panel" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <button type="button" class="mw-hit" tabindex="-1" aria-label="Open QuickChat case study" aria-haspopup="dialog" hidden></button>
+                  </figure>
+                </div>
+                <div class="mw-body">
+                  <div class="mw-chat-meta">
+                    <div class="mw-type">Real-time messaging</div>
+                    <a class="mw-id" href="https://github.com/Moeez365" target="_blank" rel="noopener noreferrer" aria-label="Moeez’s GitHub profile (new tab)">@Moeez365 ↗</a>
+                  </div>
+                  <h3 id="mw-chat-title">QuickChat</h3>
+                  <p>A one-to-one chat app for sending messages and photos, seeing who’s online and catching up on unread conversations.</p>
+                  <div class="mw-cta">
+                    <a class="mw-live" href="http://3.27.252.49:3000/" target="_blank" rel="noopener noreferrer" aria-label="View Project — QuickChat (new tab)">View Project <span aria-hidden="true">↗</span></a>
+                    <button class="mw-open" type="button" aria-label="Case study for QuickChat" aria-haspopup="dialog" hidden>Case study</button>
+                    <a class="mw-link" href="https://github.com/Moeez365/chat-app" target="_blank" rel="noopener noreferrer" aria-label="QuickChat on GitHub (new tab)">GitHub</a>
+                  </div>
+                  <dialog aria-labelledby="mw-chat-study">
+                    <div class="mw-type">Real-time messaging</div>
+                    <h3 id="mw-chat-study">QuickChat</h3>
+                    <div class="mw-stack"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Socket.IO</span><span>Cloudinary</span></div>
+                    <img class="mw-chat-signup" src="assets/quickchat-signup.jpg" width="1088" height="680" loading="lazy" decoding="async" alt="QuickChat’s live sign-up page with its purple logo and account form" />
+                    <p><strong>What happens when a message arrives while you’re reading another chat?</strong></p>
+                    <p>I used Socket.IO to deliver messages as they arrive. React adds a new message to the open conversation or updates the unread count beside the sender’s name in the sidebar.</p>
+                    <p>MongoDB stores conversation history, and Cloudinary handles the photos people share.</p>
+                    <div class="mw-cta">
+                      <a class="mw-live" href="http://3.27.252.49:3000/" target="_blank" rel="noopener noreferrer" aria-label="View Project — QuickChat (new tab)">View Project <span aria-hidden="true">↗</span></a>
+                      <a class="mw-link" href="https://github.com/Moeez365/chat-app" target="_blank" rel="noopener noreferrer" aria-label="QuickChat on GitHub (new tab)">GitHub</a>
+                      <form method="dialog"><button class="mw-close" type="submit" autofocus>Close</button></form>
+                    </div>
+                  </dialog>
+                </div>
+              </article>
+              <article class="mw-card" data-kind="personal" aria-labelledby="mw-4">
+                <div class="mw-plane">
+                  <figure class="mw-visual v2">
+                    <div class="mw-art v2" aria-hidden="true">
+                      <div class="mw-depth">
+                <div class="mw-drift">
+                <div class="mw-layer">
+                <div class="qr" aria-hidden="true">
+                <svg viewBox="0 0 25 25" fill="#16161b">
+                <path d="M9 0h1v1h-1z"/>
+                <path d="M11 0h1v1h-1z"/>
+                <path d="M13 0h1v1h-1z"/>
+                <path d="M14 0h1v1h-1z"/>
+                <path d="M9 1h1v1h-1z"/>
+                <path d="M10 1h1v1h-1z"/>
+                <path d="M11 1h1v1h-1z"/>
+                <path d="M13 1h1v1h-1z"/>
+                <path d="M14 1h1v1h-1z"/>
+                <path d="M8 2h1v1h-1z"/>
+                <path d="M9 2h1v1h-1z"/>
+                <path d="M10 2h1v1h-1z"/>
+                <path d="M11 2h1v1h-1z"/>
+                <path d="M13 2h1v1h-1z"/>
+                <path d="M14 2h1v1h-1z"/>
+                <path d="M16 2h1v1h-1z"/>
+                <path d="M8 3h1v1h-1z"/>
+                <path d="M10 3h1v1h-1z"/>
+                <path d="M11 3h1v1h-1z"/>
+                <path d="M13 3h1v1h-1z"/>
+                <path d="M14 3h1v1h-1z"/>
+                <path d="M16 3h1v1h-1z"/>
+                <path d="M8 4h1v1h-1z"/>
+                <path d="M10 4h1v1h-1z"/>
+                <path d="M11 4h1v1h-1z"/>
+                <path d="M13 4h1v1h-1z"/>
+                <path d="M14 4h1v1h-1z"/>
+                <path d="M15 4h1v1h-1z"/>
+                <path d="M8 5h1v1h-1z"/>
+                <path d="M10 5h1v1h-1z"/>
+                <path d="M11 5h1v1h-1z"/>
+                <path d="M12 5h1v1h-1z"/>
+                <path d="M15 5h1v1h-1z"/>
+                <path d="M8 6h1v1h-1z"/>
+                <path d="M9 6h1v1h-1z"/>
+                <path d="M10 6h1v1h-1z"/>
+                <path d="M12 6h1v1h-1z"/>
+                <path d="M16 6h1v1h-1z"/>
+                <path d="M8 7h1v1h-1z"/>
+                <path d="M9 7h1v1h-1z"/>
+                <path d="M13 7h1v1h-1z"/>
+                <path d="M14 7h1v1h-1z"/>
+                <path d="M15 7h1v1h-1z"/>
+                <path d="M0 8h1v1h-1z"/>
+                <path d="M4 8h1v1h-1z"/>
+                <path d="M5 8h1v1h-1z"/>
+                <path d="M7 8h1v1h-1z"/>
+                <path d="M9 8h1v1h-1z"/>
+                <path d="M11 8h1v1h-1z"/>
+                <path d="M16 8h1v1h-1z"/>
+                <path d="M19 8h1v1h-1z"/>
+                <path d="M20 8h1v1h-1z"/>
+                <path d="M21 8h1v1h-1z"/>
+                <path d="M22 8h1v1h-1z"/>
+                <path d="M0 9h1v1h-1z"/>
+                <path d="M4 9h1v1h-1z"/>
+                <path d="M5 9h1v1h-1z"/>
+                <path d="M6 9h1v1h-1z"/>
+                <path d="M10 9h1v1h-1z"/>
+                <path d="M11 9h1v1h-1z"/>
+                <path d="M12 9h1v1h-1z"/>
+                <path d="M14 9h1v1h-1z"/>
+                <path d="M15 9h1v1h-1z"/>
+                <path d="M17 9h1v1h-1z"/>
+                <path d="M18 9h1v1h-1z"/>
+                <path d="M20 9h1v1h-1z"/>
+                <path d="M21 9h1v1h-1z"/>
+                <path d="M23 9h1v1h-1z"/>
+                <path d="M24 9h1v1h-1z"/>
+                <path d="M0 10h1v1h-1z"/>
+                <path d="M4 10h1v1h-1z"/>
+                <path d="M5 10h1v1h-1z"/>
+                <path d="M6 10h1v1h-1z"/>
+                <path d="M8 10h1v1h-1z"/>
+                <path d="M13 10h1v1h-1z"/>
+                <path d="M16 10h1v1h-1z"/>
+                <path d="M21 10h1v1h-1z"/>
+                <path d="M23 10h1v1h-1z"/>
+                <path d="M24 10h1v1h-1z"/>
+                <path d="M0 11h1v1h-1z"/>
+                <path d="M4 11h1v1h-1z"/>
+                <path d="M6 11h1v1h-1z"/>
+                <path d="M7 11h1v1h-1z"/>
+                <path d="M8 11h1v1h-1z"/>
+                <path d="M9 11h1v1h-1z"/>
+                <path d="M11 11h1v1h-1z"/>
+                <path d="M12 11h1v1h-1z"/>
+                <path d="M14 11h1v1h-1z"/>
+                <path d="M15 11h1v1h-1z"/>
+                <path d="M16 11h1v1h-1z"/>
+                <path d="M17 11h1v1h-1z"/>
+                <path d="M19 11h1v1h-1z"/>
+                <path d="M23 11h1v1h-1z"/>
+                <path d="M24 11h1v1h-1z"/>
+                <path d="M0 12h1v1h-1z"/>
+                <path d="M2 12h1v1h-1z"/>
+                <path d="M7 12h1v1h-1z"/>
+                <path d="M10 12h1v1h-1z"/>
+                <path d="M15 12h1v1h-1z"/>
+                <path d="M17 12h1v1h-1z"/>
+                <path d="M18 12h1v1h-1z"/>
+                <path d="M19 12h1v1h-1z"/>
+                <path d="M23 12h1v1h-1z"/>
+                <path d="M24 12h1v1h-1z"/>
+                <path d="M0 13h1v1h-1z"/>
+                <path d="M2 13h1v1h-1z"/>
+                <path d="M3 13h1v1h-1z"/>
+                <path d="M5 13h1v1h-1z"/>
+                <path d="M6 13h1v1h-1z"/>
+                <path d="M8 13h1v1h-1z"/>
+                <path d="M9 13h1v1h-1z"/>
+                <path d="M11 13h1v1h-1z"/>
+                <path d="M12 13h1v1h-1z"/>
+                <path d="M13 13h1v1h-1z"/>
+                <path d="M17 13h1v1h-1z"/>
+                <path d="M18 13h1v1h-1z"/>
+                <path d="M19 13h1v1h-1z"/>
+                <path d="M23 13h1v1h-1z"/>
+                <path d="M1 14h1v1h-1z"/>
+                <path d="M2 14h1v1h-1z"/>
+                <path d="M3 14h1v1h-1z"/>
+                <path d="M4 14h1v1h-1z"/>
+                <path d="M7 14h1v1h-1z"/>
+                <path d="M12 14h1v1h-1z"/>
+                <path d="M14 14h1v1h-1z"/>
+                <path d="M16 14h1v1h-1z"/>
+                <path d="M18 14h1v1h-1z"/>
+                <path d="M19 14h1v1h-1z"/>
+                <path d="M23 14h1v1h-1z"/>
+                <path d="M1 15h1v1h-1z"/>
+                <path d="M8 15h1v1h-1z"/>
+                <path d="M9 15h1v1h-1z"/>
+                <path d="M10 15h1v1h-1z"/>
+                <path d="M14 15h1v1h-1z"/>
+                <path d="M15 15h1v1h-1z"/>
+                <path d="M16 15h1v1h-1z"/>
+                <path d="M18 15h1v1h-1z"/>
+                <path d="M19 15h1v1h-1z"/>
+                <path d="M0 16h1v1h-1z"/>
+                <path d="M2 16h1v1h-1z"/>
+                <path d="M3 16h1v1h-1z"/>
+                <path d="M5 16h1v1h-1z"/>
+                <path d="M7 16h1v1h-1z"/>
+                <path d="M11 16h1v1h-1z"/>
+                <path d="M13 16h1v1h-1z"/>
+                <path d="M14 16h1v1h-1z"/>
+                <path d="M15 16h1v1h-1z"/>
+                <path d="M16 16h1v1h-1z"/>
+                <path d="M18 16h1v1h-1z"/>
+                <path d="M19 16h1v1h-1z"/>
+                <path d="M21 16h1v1h-1z"/>
+                <path d="M22 16h1v1h-1z"/>
+                <path d="M24 16h1v1h-1z"/>
+                <path d="M8 17h1v1h-1z"/>
+                <path d="M11 17h1v1h-1z"/>
+                <path d="M12 17h1v1h-1z"/>
+                <path d="M13 17h1v1h-1z"/>
+                <path d="M15 17h1v1h-1z"/>
+                <path d="M16 17h1v1h-1z"/>
+                <path d="M18 17h1v1h-1z"/>
+                <path d="M19 17h1v1h-1z"/>
+                <path d="M21 17h1v1h-1z"/>
+                <path d="M22 17h1v1h-1z"/>
+                <path d="M23 17h1v1h-1z"/>
+                <path d="M8 18h1v1h-1z"/>
+                <path d="M9 18h1v1h-1z"/>
+                <path d="M10 18h1v1h-1z"/>
+                <path d="M12 18h1v1h-1z"/>
+                <path d="M13 18h1v1h-1z"/>
+                <path d="M15 18h1v1h-1z"/>
+                <path d="M16 18h1v1h-1z"/>
+                <path d="M18 18h1v1h-1z"/>
+                <path d="M19 18h1v1h-1z"/>
+                <path d="M20 18h1v1h-1z"/>
+                <path d="M9 19h1v1h-1z"/>
+                <path d="M10 19h1v1h-1z"/>
+                <path d="M12 19h1v1h-1z"/>
+                <path d="M13 19h1v1h-1z"/>
+                <path d="M15 19h1v1h-1z"/>
+                <path d="M16 19h1v1h-1z"/>
+                <path d="M17 19h1v1h-1z"/>
+                <path d="M20 19h1v1h-1z"/>
+                <path d="M22 19h1v1h-1z"/>
+                <path d="M24 19h1v1h-1z"/>
+                <path d="M9 20h1v1h-1z"/>
+                <path d="M10 20h1v1h-1z"/>
+                <path d="M12 20h1v1h-1z"/>
+                <path d="M13 20h1v1h-1z"/>
+                <path d="M14 20h1v1h-1z"/>
+                <path d="M15 20h1v1h-1z"/>
+                <path d="M17 20h1v1h-1z"/>
+                <path d="M21 20h1v1h-1z"/>
+                <path d="M23 20h1v1h-1z"/>
+                <path d="M9 21h1v1h-1z"/>
+                <path d="M10 21h1v1h-1z"/>
+                <path d="M12 21h1v1h-1z"/>
+                <path d="M13 21h1v1h-1z"/>
+                <path d="M14 21h1v1h-1z"/>
+                <path d="M18 21h1v1h-1z"/>
+                <path d="M19 21h1v1h-1z"/>
+                <path d="M20 21h1v1h-1z"/>
+                <path d="M9 22h1v1h-1z"/>
+                <path d="M10 22h1v1h-1z"/>
+                <path d="M12 22h1v1h-1z"/>
+                <path d="M14 22h1v1h-1z"/>
+                <path d="M16 22h1v1h-1z"/>
+                <path d="M21 22h1v1h-1z"/>
+                <path d="M24 22h1v1h-1z"/>
+                <path d="M9 23h1v1h-1z"/>
+                <path d="M10 23h1v1h-1z"/>
+                <path d="M11 23h1v1h-1z"/>
+                <path d="M15 23h1v1h-1z"/>
+                <path d="M16 23h1v1h-1z"/>
+                <path d="M17 23h1v1h-1z"/>
+                <path d="M19 23h1v1h-1z"/>
+                <path d="M20 23h1v1h-1z"/>
+                <path d="M22 23h1v1h-1z"/>
+                <path d="M23 23h1v1h-1z"/>
+                <path d="M9 24h1v1h-1z"/>
+                <path d="M10 24h1v1h-1z"/>
+                <path d="M11 24h1v1h-1z"/>
+                <path d="M13 24h1v1h-1z"/>
+                <path d="M18 24h1v1h-1z"/>
+                <path d="M21 24h1v1h-1z"/>
+                <g transform="translate(0 0)">
+                <path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1z"/>
+                <rect x="2" y="2" width="3" height="3"/>
+                </g>
+                <g transform="translate(18 0)">
+                <path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1z"/>
+                <rect x="2" y="2" width="3" height="3"/>
+                </g>
+                <g transform="translate(0 18)">
+                <path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1z"/>
+                <rect x="2" y="2" width="3" height="3"/>
+                </g>
+                </svg>
+                </div>
+                </div>
+                </div>
+                </div>
+                    </div>
+                    <button type="button" class="mw-hit" tabindex="-1" aria-label="Open QR Code Generator case study" aria-haspopup="dialog" hidden>
+                </button>
+                  </figure>
+                </div>
+                <div class="mw-body">
+                  <div class="mw-type">Browser utility</div>
+                  <h3 id="mw-4">QR Code Generator</h3>
+                  <p>A small browser tool that turns a link or a line of text into a shareable QR code.</p>
+                  <div class="mw-cta">
+                    <button class="mw-open" type="button" aria-label="Case study for QR Code Generator" aria-haspopup="dialog" hidden>Case study</button>
+                    <a class="mw-link" href="https://github.com/Moeez365/qr-code-generator" target="_blank" rel="noopener noreferrer" aria-label="QR Code Generator GitHub (new tab)">GitHub</a>
+                  </div>
+                  <dialog aria-labelledby="mw-study-4">
+                    <div class="mw-type">Browser utility</div>
+                    <h3 id="mw-study-4">QR Code Generator</h3>
+                    <div class="mw-stack"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>QRCode.js</span></div>
+                    <p><strong>How many steps should it take to get a link from a laptop onto a phone?</strong></p>
+                    <p>I kept the workflow on one screen. Enter text or a URL, generate the code and scan it from a phone. The browser creates the graphic locally using QRCode.js.</p>
+                    <p>Download and share actions let people reuse the result outside the page. This project gave me a reason to work directly with browser APIs before reaching for a framework.</p>
+                    <div class="mw-cta">
+                      <form method="dialog"><button class="mw-close" type="submit" autofocus>Close</button></form>
+                      <a class="mw-link" href="https://github.com/Moeez365/qr-code-generator" target="_blank" rel="noopener noreferrer" aria-label="QR Code Generator GitHub (new tab)">GitHub</a>
+                    </div>
+                  </dialog>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 05: CONTACT / CTA TERMINAL -->
+        <section
+          class="w-full bg-surface-container-lowest"
+          id="contact"
+        >
+          <div
+            class="max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin"
+          >
+            <div
+              class="bg-surface-container-low rounded p-space-xl md:p-space-2xl relative overflow-hidden"
+            >
+              <div class="max-w-3xl space-y-space-lg relative z-10">
+                <!-- Section Tag -->
+                <div class="flex items-center gap-space-sm">
+                  <span
+                    class="font-code-sm text-code-sm text-tertiary-fixed-dim uppercase tracking-wider font-semibold"
+                    >05 / CONTACT TERMINAL</span
+                  >
+                  <span class="h-px w-12 bg-surface-variant"></span>
+                </div>
+                <h2
+                  class="font-display-xl text-display-xl-mobile md:text-headline-lg lg:text-display-xl text-primary font-medium tracking-tighter leading-tight"
+                >
+                  Have a project in mind?
+                </h2>
+                <p
+                  class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed"
+                >
+                  Whether you need a custom web application, a high-converting
+                  Shopify store, or a complete digital overhaul, I'm available
+                  for select projects. Let's discuss your vision directly.
+                </p>
+                <!-- Direct Primary Action: WhatsApp CTA Button -->
+                <div
+                  class="pt-space-sm flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-space-md"
+                >
+                  <a
+                    class="inline-flex items-center justify-center gap-space-sm px-space-xl py-4 bg-primary text-on-primary font-body-md text-body-md font-medium rounded hover:bg-primary-fixed transition-colors shadow-sm group"
+                    href="https://wa.me/923083811132?text=Hi%20Moeez,%20I'd%20like%20to%20discuss%20a%20project"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[20px] text-on-primary"
+                      >chat</span
+                    >
+                    <span>Chat on WhatsApp</span>
+                    <span
+                      class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform"
+                      >arrow_forward</span
+                    >
+                  </a>
+                  <!-- Secondary Email Action with Fast Copy -->
+                  <button
+                    class="inline-flex items-center justify-center gap-space-xs px-space-lg py-4 bg-surface-container hover:bg-surface-container-high text-on-surface font-code-sm text-code-sm rounded transition-colors"
+                    id="copy-email-btn"
+                    type="button"
+                    aria-label="Copy email address"
+                    title="Copy email address"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >content_copy</span
+                    >
+                    <span id="email-btn-label" aria-live="polite"
+                      >moeeznadeem58@gmail.com</span
+                    >
+                  </button>
+                </div>
+                <!-- Availability & Direct Channels -->
+                <div
+                  class="pt-space-lg grid grid-cols-1 sm:grid-cols-3 gap-space-md"
+                >
+                  <div class="space-y-1 min-w-0">
+                    <div
+                      class="font-label-caps text-label-caps text-outline uppercase tracking-wider"
+                    >
+                      PHONE
+                    </div>
+                    <a
+                      class="contact-link font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors block"
+                      href="tel:+923083811132"
+                      >+92 308 3811132</a
+                    >
+                  </div>
+                  <div class="space-y-1 min-w-0">
+                    <div
+                      class="font-label-caps text-label-caps text-outline uppercase tracking-wider"
+                    >
+                      INSTAGRAM
+                    </div>
+                    <a
+                      class="contact-link font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors block"
+                      href="https://www.instagram.com/moeez.codes/"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >@moeez.codes</a
+                    >
+                  </div>
+                  <div class="space-y-1 min-w-0">
+                    <div
+                      class="font-label-caps text-label-caps text-outline uppercase tracking-wider"
+                    >
+                      DIRECT EMAIL
+                    </div>
+                    <a
+                      class="contact-link font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors block"
+                      href="mailto:moeeznadeem58@gmail.com"
+                    >
+                      moeeznadeem58@gmail.com
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-      <div class="thread" role="log" aria-label="Messages"></div>
+    </main>
+    <footer
+      class="w-full bg-surface-container-lowest border-t border-outline-variant/30"
+    >
+      <div
+        class="max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin pt-space-2xl pb-space-xl"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl pb-space-2xl border-b border-outline-variant/20"
+        >
+          <div class="lg:col-span-6 space-y-space-md">
+            <div
+              class="font-display-xl-mobile lg:font-display-xl text-display-xl-mobile lg:text-display-xl text-primary font-bold tracking-tighter leading-none"
+            >
+              MOEEZ
+            </div>
+            <p
+              class="font-body-md text-body-md text-on-surface-variant max-w-md"
+            >
+              Full-Stack Developer · Sargodha, Pakistan. Crafting scalable
+              architectures and high-performance digital systems with deliberate
+              engineering rigor.
+            </p>
+            <div class="flex items-center gap-space-sm pt-space-xs">
+              <span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span
+              ><span
+                class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider"
+                >PKT (UTC+5) · Available for selective projects</span
+              >
+            </div>
+          </div>
+          <div class="lg:col-span-3 space-y-space-sm">
+            <div
+              class="font-label-caps text-label-caps uppercase text-outline tracking-widest"
+            >
+              Navigation
+            </div>
+            <ul class="space-y-space-xs">
+              <li class="leading-none">
+                <a
+                  class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                  href="#about"
+                  >About Narrative</a
+                >
+              </li>
+              <li class="leading-none">
+                <a
+                  class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                  href="#services"
+                  >Core Capabilities</a
+                >
+              </li>
+              <li class="leading-none">
+                <a
+                  class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                  href="#stack"
+                  >Technical Stack</a
+                >
+              </li>
+              <li class="leading-none">
+                <a
+                  class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                  href="#selected-work"
+                  >Personal projects</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="lg:col-span-3 space-y-space-sm">
+            <div
+              class="font-label-caps text-label-caps uppercase text-outline tracking-widest"
+            >
+              Contact
+            </div>
+            <ul class="space-y-space-xs">
+              <li class="leading-none">
+                <a
+                  class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors inline-flex items-center gap-1.5"
+                  href="mailto:moeeznadeem58@gmail.com"
+                  ><span class="min-w-0 break-all"
+                    >moeeznadeem58@gmail.com</span
+                  >
+                  <span class="material-symbols-outlined text-[14px]"
+                    >arrow_outward</span
+                  ></a
+                >
+              </li>
+              <li class="leading-none">
+                <a
+                  class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors inline-flex items-center gap-1.5"
+                  href="https://www.instagram.com/moeez.codes/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >@moeez.codes
+                  <span class="material-symbols-outlined text-[14px]"
+                    >arrow_outward</span
+                  ></a
+                >
+              </li>
+              <li class="leading-none">
+                <a
+                  class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors inline-flex items-center gap-1.5"
+                  href="https://wa.me/923083811132"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >+92 308 3811132
+                  <span class="material-symbols-outlined text-[14px]"
+                    >arrow_outward</span
+                  ></a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="pt-space-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm"
+        >
+          <span class="font-code-sm text-code-sm text-outline"
+            >© 2025 Moeez. All rights reserved.</span
+          ><span
+            class="font-label-caps text-label-caps text-outline uppercase tracking-wider"
+            >Engineered with pure human craftsmanship</span
+          >
+        </div>
+      </div>
+    </footer>
+      </div>
     </div>
-    <div class="actions">
-      <button class="pill dark" id="demo-receive" autofocus>Receive from Ava</button>
-      <button class="link" id="demo-reset">Reset</button>
+    <!-- Electric Orange Cursor Follower (PC Only) -->
+    <div
+      id="cursor-follower"
+      class="cursor-follower"
+      aria-hidden="true"
+    >
+      <svg
+        class="cursor-follower-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="17" y1="17" x2="7" y2="7"></line>
+        <polyline points="7 16 7 7 16 7"></polyline>
+      </svg>
     </div>
-    <p class="sr-only" id="demo-status" role="status"></p>
-    <details class="hosted">
-      <summary>Hosted preview</summary>
-      <p>HTTP only. Don’t enter real credentials. <a href="http://3.27.252.49:3000/">Open preview ↗</a></p>
-    </details>
-  </dialog>
-</body>
+  </body>
 </html>
