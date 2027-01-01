@@ -66,18 +66,14 @@
   $('#year').textContent = new Date().getFullYear();
 
   if ('IntersectionObserver' in window) {
-    const about = $('#about');
     const observer = new IntersectionObserver(entries => {
       entries.forEach(({target,isIntersecting}) => {
-        if (target === about) {
-          about.classList.toggle('in-view',isIntersecting);
-        } else if (isIntersecting) {
+        if (isIntersecting) {
           target.classList.add('revealed');
           observer.unobserve(target);
         }
       });
     });
-    observer.observe(about);
     all('[data-reveal]').forEach(el => observer.observe(el));
   }
 
